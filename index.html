@@ -1,796 +1,1734 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elkan Sheal Samuel | Property Consultant</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elkan Sheal — Virtual Office Spaces & Corporate Workspace Advisory</title>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        stealthBg: '#0b0c0e',
-                        stealthCard: '#121418',
-                        stealthBorder: '#22262f',
-                        platinumAccent: '#e2e8f0',
-                        platinumMuted: '#94a3b8',
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                        mono: ['Space Grotesk', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #0b0c0e;
-            color: #ffffff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
-        }
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-        .glass-stealth {
-            background: rgba(18, 20, 24, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid #22262f;
-        }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        .glass-stealth-hover {
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .glass-stealth-hover:hover {
-            background: rgba(26, 29, 36, 0.9);
-            border-color: #3b4252;
-            transform: translateY(-4px);
-        }
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-        .page-view {
-            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            display: none;
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F5F5F7',
+            surface: '#FFFFFF',
+            softgrey: '#E8E8ED',
+            subtlebg: '#F2F2F7',
+            obsidian: {
+              DEFAULT: '#111113',
+              soft: '#2C2C2E',
+            },
+            slateink: '#6E6E73',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+          },
+          transitionTimingFunction: {
+            'apple-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
         }
-        .page-view.active {
-            display: block;
-        }
+      }
+    };
+  </script>
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+  <style>
+    :root {
+      --bg-canvas: #F5F5F7;
+      --surface-white: #FFFFFF;
+      --soft-grey: #E8E8ED;
+      --obsidian: #111113;
+      --slate-ink: #6E6E73;
+    }
 
-        .property-card {
-            transition: all 0.3s ease-in-out;
-        }
-        .property-card.hidden-card {
-            display: none !important;
-        }
-    </style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(232, 232, 237, 0.7) 0%, transparent 50%),
+        linear-gradient(180deg, #F8F8FA 0%, #F2F2F5 100%);
+      color: var(--obsidian);
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Light Apple Frosted Glass & Elevated Squircles */
+    .apple-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow:
+        0 18px 40px -18px rgba(17, 17, 19, 0.08),
+        0 2px 6px -1px rgba(17, 17, 19, 0.03),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .apple-tile-grey {
+      background: #ECECF0;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .apple-glass-nav {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow:
+        0 12px 32px -10px rgba(17, 17, 19, 0.10),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .apple-frosted-badge {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 28px -8px rgba(17, 17, 19, 0.14);
+    }
+
+    /* Apple Squircle Radii */
+    .squircle-2xl {
+      border-radius: 36px;
+    }
+    .squircle-xl {
+      border-radius: 28px;
+    }
+    .squircle-lg {
+      border-radius: 22px;
+    }
+    .squircle-md {
+      border-radius: 16px;
+    }
+
+    /* SPA View Transition */
+    .spa-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spa-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Apple Monochrome Range Slider */
+    input[type="range"].apple-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #DCDCE2;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].apple-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #111113;
+      box-shadow: 0 4px 12px rgba(17, 17, 19, 0.22);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    input[type="range"].apple-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].apple-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #111113;
+      box-shadow: 0 4px 12px rgba(17, 17, 19, 0.22);
+      cursor: pointer;
+    }
+
+    /* Modal Spring Physics & Frosted Light Backdrop */
+    .modal-backdrop {
+      background: rgba(17, 17, 19, 0.32);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-squircle {
+      transform: scale(0.94) translateY(16px);
+      opacity: 0;
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+    .modal-backdrop.open .modal-squircle {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Clean Apple Light Inputs */
+    .apple-input {
+      background: #F5F5F7;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: #111113;
+      padding: 12px 15px;
+      width: 100%;
+      font-size: 0.92rem;
+      border-radius: 14px;
+      transition: all 0.22s ease;
+    }
+    .apple-input::placeholder {
+      color: #8E8E93;
+    }
+    .apple-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: #111113;
+      box-shadow: 0 0 0 3px rgba(17, 17, 19, 0.07);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(17, 17, 19, 0.18);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(17, 17, 19, 0.32);
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-platinumAccent selection:text-stealthBg min-h-screen flex flex-col justify-between">
+<body class="antialiased selection:bg-obsidian selection:text-white flex flex-col justify-between">
 
-    <!-- Navigation Header -->
-    <nav class="fixed w-full z-50 glass-stealth border-b border-stealthBorder">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
-            <div class="text-base sm:text-lg font-mono font-bold tracking-wider cursor-pointer flex items-center gap-2 sm:gap-3" onclick="navigate('home')">
-                ELKAN SAMUEL
-                <span class="text-xs font-sans text-platinumMuted font-normal hidden sm:inline-block">| Property Consultant</span>
-            </div>
-            
-            <div class="hidden md:flex items-center space-x-8 text-xs font-mono uppercase tracking-widest text-platinumMuted">
-                <button onclick="navigate('home')" class="hover:text-white transition-colors nav-link py-1" data-target="home">Home</button>
-                <button onclick="navigate('realestate')" class="hover:text-white transition-colors nav-link py-1" data-target="realestate">Land Portfolio</button>
-                <button onclick="openInquiryModal('all')" class="px-4 py-2 bg-stealthCard border border-stealthBorder text-white hover:border-platinumAccent rounded-lg transition-all">
-                    Inquire
-                </button>
-            </div>
+  <!-- =========================================================
+       FLOATING LIGHT FROSTED NAVIGATION BAR
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 pt-4 sm:pt-5 pointer-events-none">
+    <nav class="max-w-6xl mx-auto apple-glass-nav rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between pointer-events-auto">
+      <!-- Left: Clean Wordmark -->
+      <button
+        type="button"
+        onclick="navigateTo('overview')"
+        class="text-left text-base sm:text-lg font-bold tracking-tight text-obsidian hover:opacity-75 transition-opacity focus:outline-none flex items-center gap-2.5 pl-2"
+      >
+        <span>Elkan Sheal</span>
+        <span class="hidden lg:inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-softgrey text-slateink">
+          Virtual Workspaces
+        </span>
+      </button>
 
-            <button class="md:hidden text-white p-2" id="mobile-menu-btn" aria-label="Toggle Menu">
-                <i class="fas fa-bars text-lg"></i>
-            </button>
-        </div>
+      <!-- Center: Segmented Pill Navigation Tabs -->
+      <div class="hidden sm:flex items-center gap-1 p-1 rounded-full bg-canvas/90 border border-black/5">
+        <button
+          type="button"
+          data-nav="overview"
+          onclick="navigateTo('overview')"
+          class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-obsidian shadow-sm transition-all duration-200"
+        >
+          Overview
+        </button>
+        <button
+          type="button"
+          data-nav="workspaces"
+          onclick="navigateTo('workspaces')"
+          class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slateink hover:text-obsidian transition-all duration-200"
+        >
+          Virtual Offices
+        </button>
+        <button
+          type="button"
+          data-nav="contact"
+          onclick="navigateTo('contact')"
+          class="nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slateink hover:text-obsidian transition-all duration-200"
+        >
+          Contact
+        </button>
+      </div>
 
-        <div class="md:hidden hidden bg-stealthBg/95 backdrop-blur-xl absolute w-full border-b border-stealthBorder shadow-2xl" id="mobile-menu">
-            <div class="flex flex-col px-6 py-6 space-y-4 text-xs font-mono tracking-widest uppercase">
-                <button onclick="navigate('home'); closeMobileMenu()" class="text-left text-platinumMuted hover:text-white">Home</button>
-                <button onclick="navigate('realestate'); closeMobileMenu()" class="text-left text-platinumMuted hover:text-white">Land Portfolio</button>
-                <button onclick="openInquiryModal('all'); closeMobileMenu()" class="text-left text-white font-bold">Direct Inquiry</button>
-            </div>
-        </div>
+      <!-- Right: Book Address Black Pill CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="navigateTo('workspaces')"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-obsidian hover:bg-obsidian-soft text-white text-xs font-semibold shadow-sm transition-all active:scale-[0.98]"
+        >
+          <span>Book Address</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-label="Toggle Menu"
+          onclick="toggleMobileMenu()"
+          class="sm:hidden p-2 rounded-full text-obsidian hover:bg-black/5 transition-colors focus:outline-none"
+        >
+          <i data-lucide="menu" class="w-5 h-5" id="menuIconOpen"></i>
+          <i data-lucide="x" class="w-5 h-5 hidden" id="menuIconClose"></i>
+        </button>
+      </div>
     </nav>
 
-    <!-- PAGE 1: HOME PAGE -->
-    <main id="home" class="page-view active flex-grow">
-        <!-- Increased top padding (pt-36 sm:pt-48 md:pt-56) to move "ELKAN SHEAL" further down from the nav bar -->
-        <section class="relative min-h-screen flex items-center pt-36 sm:pt-48 md:pt-56 pb-16">
-            <div class="absolute inset-0 z-0 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?q=80&w=1600&auto=format&fit=crop" alt="Colombo Sri Lanka Skyline" class="w-full h-full object-cover opacity-45 scale-105">
-                <div class="absolute inset-0 bg-gradient-to-r from-stealthBg via-stealthBg/80 to-transparent"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-stealthBg via-stealthBg/50 to-transparent"></div>
+    <!-- Mobile Frosted Dropdown Drawer -->
+    <div
+      id="mobileMenuDrawer"
+      class="sm:hidden max-w-6xl mx-auto mt-2.5 apple-glass-nav squircle-xl p-3 hidden pointer-events-auto transition-all duration-300"
+    >
+      <div class="flex flex-col space-y-1">
+        <button
+          type="button"
+          data-nav-mobile="overview"
+          onclick="navigateTo('overview'); toggleMobileMenu(false);"
+          class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold bg-obsidian text-white flex items-center justify-between"
+        >
+          <span>Overview</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+        <button
+          type="button"
+          data-nav-mobile="workspaces"
+          onclick="navigateTo('workspaces'); toggleMobileMenu(false);"
+          class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-sm font-medium text-slateink hover:bg-black/5 hover:text-obsidian flex items-center justify-between"
+        >
+          <span>Virtual Offices</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 opacity-40"></i>
+        </button>
+        <button
+          type="button"
+          data-nav-mobile="contact"
+          onclick="navigateTo('contact'); toggleMobileMenu(false);"
+          class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-sm font-medium text-slateink hover:bg-black/5 hover:text-obsidian flex items-center justify-between"
+        >
+          <span>Contact</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 opacity-40"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN SPA CONTENT AREA
+       ========================================================= -->
+  <main class="flex-grow pt-24 sm:pt-28 pb-14 px-4 sm:px-6">
+
+    <!-- *******************************************************
+         VIEW 1: OVERVIEW (ASYMMETRIC BENTO & EDITORIAL LAYOUT)
+         ******************************************************* -->
+    <section id="view-overview" class="spa-view active max-w-6xl mx-auto space-y-8 sm:space-y-10">
+
+      <!-- 1. Asymmetric Split Hero Bento Card -->
+      <div class="apple-card squircle-2xl p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-canvas border border-black/5 text-xs font-semibold text-obsidian">
+              <span class="w-2 h-2 rounded-full bg-obsidian"></span>
+              <span>Colombo &amp; Island-Wide Virtual Offices</span>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 z-10 w-full">
-                <div class="max-w-3xl">
-                    <h1 class="text-4xl sm:text-7xl md:text-8xl font-bold tracking-tight mb-6 leading-none text-white mt-4 sm:mt-8">
-                        ELKAN SHEAL <br/>
-                        <span class="text-platinumMuted font-light">SAMUEL</span>
-                    </h1>
-                    
-                    <p class="text-base sm:text-xl font-light text-platinumMuted mb-10 leading-relaxed border-l border-stealthBorder pl-4">
-                        Advising high-net-worth investors, institutional funds, and private buyers on high-yield land acquisitions, office spaces, and prime real estate portfolios across Colombo and Wattala, Sri Lanka.
-                    </p>
+            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.06] text-obsidian">
+              A prestigious Colombo address, anywhere you work.
+            </h1>
 
-                    <div class="grid grid-cols-3 gap-2 sm:gap-6 mb-10 border-y border-stealthBorder py-6 font-mono">
-                        <div>
-                            <span class="text-2xl sm:text-4xl font-bold text-white">$600M+</span>
-                            <span class="block text-[9px] sm:text-[10px] uppercase tracking-widest text-platinumMuted mt-1">Volume Transacted</span>
-                        </div>
-                        <div>
-                            <span class="text-2xl sm:text-4xl font-bold text-white">150+</span>
-                            <span class="block text-[9px] sm:text-[10px] uppercase tracking-widest text-platinumMuted mt-1">Acres Secured</span>
-                        </div>
-                        <div>
-                            <span class="text-2xl sm:text-4xl font-bold text-white">100%</span>
-                            <span class="block text-[9px] sm:text-[10px] uppercase tracking-widest text-platinumMuted mt-1">Confidential Record</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flex flex-col sm:flex-row gap-4 mb-16 sm:mb-24">
-                        <button onclick="navigate('realestate')" class="w-full sm:w-auto px-8 py-4 bg-platinumAccent text-stealthBg font-semibold rounded-xl hover:bg-white transition-all text-xs font-mono uppercase tracking-widest">
-                            Explore Land Portfolio
-                        </button>
-                        <button onclick="openInquiryModal('all')" class="w-full sm:w-auto px-8 py-4 glass-stealth text-white font-semibold rounded-xl hover:border-platinumAccent transition-all text-xs font-mono uppercase tracking-widest">
-                            Schedule Advisory Call
-                        </button>
-                    </div>
-                </div>
-
-                <!-- DIRECT INQUIRY & CONTACTS SECTION -->
-                <div class="border-t border-stealthBorder/60 pt-12 sm:pt-16 pb-12">
-                    <span class="text-xs font-mono uppercase tracking-widest text-platinumMuted font-semibold block mb-3">DIRECT INQUIRY</span>
-                    
-                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
-                        <div class="max-w-xl">
-                            <h2 class="text-3xl sm:text-5xl font-serif mb-6 text-white leading-tight">
-                                Let's <span class="italic text-platinumMuted">Connect</span>
-                            </h2>
-                            <p class="text-platinumMuted text-xs sm:text-sm font-light leading-relaxed mb-8">
-                                Whether you are looking for prime land, commercial hubs, office spaces, or advisory in Colombo and Wattala—reach out directly.
-                            </p>
-
-                            <div class="space-y-3 max-w-md">
-                                <a href="https://wa.me/94740396992" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-3.5 bg-stealthCard/90 border border-stealthBorder rounded-xl hover:border-platinumMuted transition-all group">
-                                    <div class="w-10 h-10 rounded-lg bg-stealthBg border border-stealthBorder flex items-center justify-center text-platinumMuted group-hover:text-white transition-colors">
-                                        <i class="fab fa-whatsapp text-lg"></i>
-                                    </div>
-                                    <div>
-                                        <span class="block text-[9px] font-mono uppercase tracking-widest text-platinumMuted">WHATSAPP DIRECT</span>
-                                        <span class="text-xs sm:text-sm font-mono font-bold text-white tracking-wide">+94 74 039 6992</span>
-                                    </div>
-                                </a>
-
-                                <a href="mailto:boncraftmedia@gmail.com" class="flex items-center gap-4 p-3.5 bg-stealthCard/90 border border-stealthBorder rounded-xl hover:border-platinumMuted transition-all group">
-                                    <div class="w-10 h-10 rounded-lg bg-stealthBg border border-stealthBorder flex items-center justify-center text-platinumMuted group-hover:text-white transition-colors">
-                                        <i class="far fa-envelope text-base"></i>
-                                    </div>
-                                    <div>
-                                        <span class="block text-[9px] font-mono uppercase tracking-widest text-platinumMuted">OFFICIAL EMAIL</span>
-                                        <span class="text-xs sm:text-sm font-mono font-bold text-white tracking-wide">bondcraftmedia@gmail.com</span>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col items-start lg:items-end">
-                            <span class="text-[10px] font-mono uppercase tracking-widest text-platinumMuted mb-4 block">SOCIAL MEDIA</span>
-                            <div class="flex items-center gap-3">
-                                <!-- LinkedIn Added Here -->
-                                <a href="https://www.linkedin.com/in/elkan-sheal-samuel-579513358/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-stealthCard border border-stealthBorder rounded-xl flex items-center justify-center text-platinumMuted hover:text-white hover:border-platinumMuted transition-all" aria-label="LinkedIn Profile">
-                                    <i class="fab fa-linkedin-in text-lg"></i>
-                                </a>
-                                <a href="https://www.instagram.com/elkanrealtylanka/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-stealthCard border border-stealthBorder rounded-xl flex items-center justify-center text-platinumMuted hover:text-white hover:border-platinumMuted transition-all" aria-label="Instagram Profile">
-                                    <i class="fab fa-instagram text-lg"></i>
-                                </a>
-                                <a href="https://www.snapchat.com/add/elkansheal18" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-stealthCard border border-stealthBorder rounded-xl flex items-center justify-center text-platinumMuted hover:text-white hover:border-platinumMuted transition-all" aria-label="Snapchat Profile">
-                                    <i class="fab fa-snapchat text-lg"></i>
-                                </a>
-                                <a href="https://www.facebook.com/people/Elkan-Sheal-Lavinia/61583745082300/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-stealthCard border border-stealthBorder rounded-xl flex items-center justify-center text-platinumMuted hover:text-white hover:border-platinumMuted transition-all" aria-label="Facebook Profile">
-                                    <i class="fab fa-facebook-f text-lg"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-    </main>
-
-    <!-- PAGE 2: LAND PORTFOLIO -->
-    <main id="realestate" class="page-view pt-24 sm:pt-28 pb-20 flex-grow">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 pb-8 border-b border-stealthBorder gap-6">
-                <div>
-                    <span class="text-xs font-mono text-platinumMuted uppercase tracking-widest block mb-2">CURATED SRI LANKAN PORTFOLIO</span>
-                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold text-white">Prime Sri Lanka <span class="text-platinumMuted font-serif italic">Properties</span></h1>
-                    <p class="text-platinumMuted font-light text-xs sm:text-sm max-w-xl mt-3 leading-relaxed">
-                        Exclusive commercial acreage, beachfront hotel zoning, residential land, and prime office spaces in Colombo and Wattala, Sri Lanka.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap gap-2 font-mono text-[11px] sm:text-xs" id="filter-container">
-                    <button onclick="filterCategory('all', this)" class="filter-btn px-3 sm:px-4 py-2 rounded-lg bg-white text-stealthBg font-semibold shadow-lg transition-all">All Holdings</button>
-                    <button onclick="filterCategory('coastal', this)" class="filter-btn px-3 sm:px-4 py-2 rounded-lg glass-stealth text-platinumMuted hover:text-white border border-stealthBorder transition-all">Coastal & Resorts</button>
-                    <button onclick="filterCategory('commercial', this)" class="filter-btn px-3 sm:px-4 py-2 rounded-lg glass-stealth text-platinumMuted hover:text-white border border-stealthBorder transition-all">Commercial</button>
-                    <button onclick="filterCategory('office', this)" class="filter-btn px-3 sm:px-4 py-2 rounded-lg glass-stealth text-platinumMuted hover:text-white border border-stealthBorder transition-all">Office Spaces</button>
-                    <button onclick="filterCategory('enclave', this)" class="filter-btn px-3 sm:px-4 py-2 rounded-lg glass-stealth text-platinumMuted hover:text-white border border-stealthBorder transition-all">Private Enclaves</button>
-                </div>
-            </div>
-
-            <!-- HERO FEATURED LISTING CARD -->
-            <div id="flagship-hero-card" class="property-card coastal relative rounded-2xl sm:rounded-3xl overflow-hidden glass-stealth border border-stealthBorder mb-12 sm:mb-16 group">
-                <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[450px] sm:min-h-[500px]">
-                    <div class="lg:col-span-7 relative overflow-hidden min-h-[260px] sm:min-h-[320px]">
-                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" alt="Oceanfront Resort Sanctuary Sri Lanka" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-stealthBg via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-stealthBg"></div>
-                        <span class="absolute top-4 left-4 sm:top-6 sm:left-6 px-3 py-1.5 bg-stealthBg/90 backdrop-blur-md text-white border border-stealthBorder rounded-lg text-[9px] sm:text-[10px] font-mono uppercase tracking-widest font-bold">
-                            FLAGSHIP LISTING • 18 ACRES
-                        </span>
-                    </div>
-
-                    <div class="lg:col-span-5 p-6 sm:p-8 lg:p-12 flex flex-col justify-between bg-stealthCard/80 backdrop-blur-xl">
-                        <div>
-                            <span class="text-xs font-mono text-platinumMuted uppercase tracking-widest block mb-2">Hospitality & Resort Zoning</span>
-                            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Oceanfront Resort Sanctuary</h2>
-                            <p class="text-platinumMuted text-xs font-light leading-relaxed mb-6">
-                                Unobstructed coastal frontage in Wattala with immediate marine access. Pre-approved for luxury hotel development, marina, and private beach resort.
-                            </p>
-
-                            <div class="grid grid-cols-2 gap-4 border-y border-stealthBorder/60 py-4 mb-6 sm:mb-8 font-mono text-xs">
-                                <div>
-                                    <span class="text-platinumMuted block text-[10px] uppercase">Zoning Type</span>
-                                    <span class="text-white font-bold">Commercial Hospitality</span>
-                                </div>
-                                <div>
-                                    <span class="text-platinumMuted block text-[10px] uppercase">Acreage</span>
-                                    <span class="text-white font-bold">18.5 Clear Acres</span>
-                                </div>
-                                <div>
-                                    <span class="text-platinumMuted block text-[10px] uppercase">Location Zone</span>
-                                    <span class="text-white font-bold">Wattala Coastal Zone</span>
-                                    <a href="https://forms.gle/Pkbtqg6ofxYhAejR9" target="_blank" rel="noopener noreferrer" class="block text-[10px] text-blue-400 hover:underline mt-1">
-                                        <i class="fas fa-location-dot mr-1"></i>View Location Link
-                                    </a>
-                                </div>
-                                <div>
-                                    <span class="text-platinumMuted block text-[10px] uppercase">Status</span>
-                                    <span class="text-emerald-400 font-bold">Verified Title</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <button onclick="openInquiryModal('land')" class="w-full py-3.5 sm:py-4 bg-white text-stealthBg font-mono font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-platinumAccent transition-all text-center">
-                                Request Dossier / Application
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PORTFOLIO GRID SHOWCASE -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16" id="portfolio-grid">
-                
-                <!-- CARD 1: Commercial Colombo -->
-                <div onclick="openPropertyDetail(0)" class="property-card commercial glass-stealth rounded-2xl overflow-hidden glass-stealth-hover border border-stealthBorder flex flex-col justify-between group cursor-pointer">
-                    <div>
-                        <div class="h-56 sm:h-64 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?q=80&w=800&auto=format&fit=crop" alt="Colombo Commercial Plot" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-stealthCard via-transparent to-transparent"></div>
-                            <span class="absolute top-4 left-4 text-[9px] sm:text-[10px] font-mono font-bold px-3 py-1 bg-stealthBg/90 text-white border border-stealthBorder rounded-md uppercase tracking-widest">
-                                COLOMBO 03 • 2.4 ACRES
-                            </span>
-                        </div>
-                        <div class="p-5 sm:p-6">
-                            <span class="text-[10px] font-mono text-platinumMuted uppercase tracking-widest block mb-1">Commercial High-Rise</span>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Colombo Port City View Plot</h3>
-                            <p class="text-xs text-platinumMuted leading-relaxed font-light mb-4">
-                                Prime corner parcel zoned for high-density mixed-use development, luxury hotel, or commercial tower in Colombo.
-                            </p>
-                            <div class="pt-2 border-t border-stealthBorder/40">
-                                <span class="text-[10px] font-mono text-platinumMuted block">LOCATION ZONE</span>
-                                <a href="https://forms.gle/Pkbtqg6ofxYhAejR9" target="_blank" onclick="event.stopPropagation();" rel="noopener noreferrer" class="text-xs text-blue-400 hover:underline font-mono inline-flex items-center gap-1 mt-0.5">
-                                    <i class="fas fa-location-dot"></i> Galle Road, Colombo 03
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-5 sm:p-6 pt-0 font-mono text-xs border-t border-stealthBorder/40 flex justify-between items-center mt-auto">
-                        <span class="text-platinumMuted">High Density</span>
-                        <span class="text-white font-bold group-hover:translate-x-1 transition-transform">View Details <i class="fas fa-arrow-right text-[10px] ml-1"></i></span>
-                    </div>
-                </div>
-
-                <!-- CARD 2: Private Enclave Wattala -->
-                <div onclick="openPropertyDetail(1)" class="property-card enclave glass-stealth rounded-2xl overflow-hidden glass-stealth-hover border border-stealthBorder flex flex-col justify-between group cursor-pointer">
-                    <div>
-                        <div class="h-56 sm:h-64 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" alt="Wattala Villa Land" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-stealthCard via-transparent to-transparent"></div>
-                            <span class="absolute top-4 left-4 text-[9px] sm:text-[10px] font-mono font-bold px-3 py-1 bg-stealthBg/90 text-white border border-stealthBorder rounded-md uppercase tracking-widest">
-                                WATTALA • 1.8 ACRES
-                            </span>
-                        </div>
-                        <div class="p-5 sm:p-6">
-                            <span class="text-[10px] font-mono text-platinumMuted uppercase tracking-widest block mb-1">Private Enclave</span>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Wattala Canal-Side Estate Land</h3>
-                            <p class="text-xs text-platinumMuted leading-relaxed font-light mb-4">
-                                Secluded residential land parcel along Hamilton Canal in Wattala, perfect for private luxury compound or luxury villas.
-                            </p>
-                            <div class="pt-2 border-t border-stealthBorder/40">
-                                <span class="text-[10px] font-mono text-platinumMuted block">LOCATION ZONE</span>
-                                <a href="https://forms.gle/Pkbtqg6ofxYhAejR9" target="_blank" onclick="event.stopPropagation();" rel="noopener noreferrer" class="text-xs text-blue-400 hover:underline font-mono inline-flex items-center gap-1 mt-0.5">
-                                    <i class="fas fa-location-dot"></i> Canal Road, Wattala
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-5 sm:p-6 pt-0 font-mono text-xs border-t border-stealthBorder/40 flex justify-between items-center mt-auto">
-                        <span class="text-platinumMuted">Off-Market Title</span>
-                        <span class="text-white font-bold group-hover:translate-x-1 transition-transform">View Details <i class="fas fa-arrow-right text-[10px] ml-1"></i></span>
-                    </div>
-                </div>
-
-                <!-- CARD 3: Office Spaces Colombo -->
-                <div onclick="openPropertyDetail(2)" class="property-card office glass-stealth rounded-2xl overflow-hidden glass-stealth-hover border border-stealthBorder flex flex-col justify-between group cursor-pointer">
-                    <div>
-                        <div class="h-56 sm:h-64 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" alt="Colombo Office Space" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-stealthCard via-transparent to-transparent"></div>
-                            <span class="absolute top-4 left-4 text-[9px] sm:text-[10px] font-mono font-bold px-3 py-1 bg-stealthBg/90 text-white border border-stealthBorder rounded-md uppercase tracking-widest">
-                                COLOMBO 02 • 15,000 SQFT
-                            </span>
-                        </div>
-                        <div class="p-5 sm:p-6">
-                            <span class="text-[10px] font-mono text-platinumMuted uppercase tracking-widest block mb-1">Corporate Office Space</span>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Union Place Executive Tower Floor</h3>
-                            <p class="text-xs text-platinumMuted leading-relaxed font-light mb-4">
-                                Premium Grade-A office floor with panoramic views of Beira Lake. Fully fitted with executive suites and high-speed fiber connectivity.
-                            </p>
-                            <div class="pt-2 border-t border-stealthBorder/40">
-                                <span class="text-[10px] font-mono text-platinumMuted block">LOCATION ZONE</span>
-                                <a href="https://forms.gle/Pkbtqg6ofxYhAejR9" target="_blank" onclick="event.stopPropagation();" rel="noopener noreferrer" class="text-xs text-blue-400 hover:underline font-mono inline-flex items-center gap-1 mt-0.5">
-                                    <i class="fas fa-location-dot"></i> Union Place, Colombo 02
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-5 sm:p-6 pt-0 font-mono text-xs border-t border-stealthBorder/40 flex justify-between items-center mt-auto">
-                        <span class="text-platinumMuted">Grade-A Office</span>
-                        <span class="text-white font-bold group-hover:translate-x-1 transition-transform">View Details <i class="fas fa-arrow-right text-[10px] ml-1"></i></span>
-                    </div>
-                </div>
-
-                <!-- CARD 4: Coastal Wattala -->
-                <div onclick="openPropertyDetail(3)" class="property-card coastal glass-stealth rounded-2xl overflow-hidden glass-stealth-hover border border-stealthBorder flex flex-col justify-between group cursor-pointer">
-                    <div>
-                        <div class="h-56 sm:h-64 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop" alt="Wattala Beachfront Land" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-stealthCard via-transparent to-transparent"></div>
-                            <span class="absolute top-4 left-4 text-[9px] sm:text-[10px] font-mono font-bold px-3 py-1 bg-stealthBg/90 text-white border border-stealthBorder rounded-md uppercase tracking-widest">
-                                WATTALA BEACH • 5.5 ACRES
-                            </span>
-                        </div>
-                        <div class="p-5 sm:p-6">
-                            <span class="text-[10px] font-mono text-platinumMuted uppercase tracking-widest block mb-1">Oceanfront Land</span>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Pegasus Reef Coastal Land</h3>
-                            <p class="text-xs text-platinumMuted leading-relaxed font-light mb-4">
-                                Prime beachfront parcel near Wattala beach line with excellent main-road access to Colombo city center and airport.
-                            </p>
-                            <div class="pt-2 border-t border-stealthBorder/40">
-                                <span class="text-[10px] font-mono text-platinumMuted block">LOCATION ZONE</span>
-                                <a href="https://forms.gle/Pkbtqg6ofxYhAejR9" target="_blank" onclick="event.stopPropagation();" rel="noopener noreferrer" class="text-xs text-blue-400 hover:underline font-mono inline-flex items-center gap-1 mt-0.5">
-                                    <i class="fas fa-location-dot"></i> Hendala Beach Road, Wattala
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-5 sm:p-6 pt-0 font-mono text-xs border-t border-stealthBorder/40 flex justify-between items-center mt-auto">
-                        <span class="text-platinumMuted">Resort Zoning</span>
-                        <span class="text-white font-bold group-hover:translate-x-1 transition-transform">View Details <i class="fas fa-arrow-right text-[10px] ml-1"></i></span>
-                    </div>
-                </div>
-
-                <!-- CARD 5: Commercial Industrial Wattala -->
-                <div onclick="openPropertyDetail(4)" class="property-card commercial glass-stealth rounded-2xl overflow-hidden glass-stealth-hover border border-stealthBorder flex flex-col justify-between group cursor-pointer">
-                    <div>
-                        <div class="h-56 sm:h-64 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800&auto=format&fit=crop" alt="Wattala Commercial Warehousing" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-stealthCard via-transparent to-transparent"></div>
-                            <span class="absolute top-4 left-4 text-[9px] sm:text-[10px] font-mono font-bold px-3 py-1 bg-stealthBg/90 text-white border border-stealthBorder rounded-md uppercase tracking-widest">
-                                WATTALA HUB • 12 ACRES
-                            </span>
-                        </div>
-                        <div class="p-5 sm:p-6">
-                            <span class="text-[10px] font-mono text-platinumMuted uppercase tracking-widest block mb-1">Commercial Logistics</span>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Colombo Highway Link Hub</h3>
-                            <p class="text-xs text-platinumMuted leading-relaxed font-light mb-4">
-                                Strategic industrial commercial land right off the Colombo - Katunayake Expressway interchange in Wattala.
-                            </p>
-                            <div class="pt-2 border-t border-stealthBorder/40">
-                                <span class="text-[10px] font-mono text-platinumMuted block">LOCATION ZONE</span>
-                                <a href="https://forms.gle/Pkbtqg6ofxYhAejR9" target="_blank" onclick="event.stopPropagation();" rel="noopener noreferrer" class="text-xs text-blue-400 hover:underline font-mono inline-flex items-center gap-1 mt-0.5">
-                                    <i class="fas fa-location-dot"></i> Expressway Interchange, Wattala
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-5 sm:p-6 pt-0 font-mono text-xs border-t border-stealthBorder/40 flex justify-between items-center mt-auto">
-                        <span class="text-platinumMuted">Logistics & Commercial</span>
-                        <span class="text-white font-bold group-hover:translate-x-1 transition-transform">View Details <i class="fas fa-arrow-right text-[10px] ml-1"></i></span>
-                    </div>
-                </div>
-
-                <!-- CARD 6: Office Space Wattala -->
-                <div onclick="openPropertyDetail(5)" class="property-card office glass-stealth rounded-2xl overflow-hidden glass-stealth-hover border border-stealthBorder flex flex-col justify-between group cursor-pointer">
-                    <div>
-                        <div class="h-56 sm:h-64 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop" alt="Wattala Office Building" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-stealthCard via-transparent to-transparent"></div>
-                            <span class="absolute top-4 left-4 text-[9px] sm:text-[10px] font-mono font-bold px-3 py-1 bg-stealthBg/90 text-white border border-stealthBorder rounded-md uppercase tracking-widest">
-                                WATTALA TOWN • 8,500 SQFT
-                            </span>
-                        </div>
-                        <div class="p-5 sm:p-6">
-                            <span class="text-[10px] font-mono text-platinumMuted uppercase tracking-widest block mb-1">Office Building</span>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">Negombo Road Commercial HQ</h3>
-                            <p class="text-xs text-platinumMuted leading-relaxed font-light mb-4">
-                                Multi-story modern office space facing main Negombo Road in Wattala. Ideal for bank branches, IT hubs, or regional corporate headquarters.
-                            </p>
-                            <div class="pt-2 border-t border-stealthBorder/40">
-                                <span class="text-[10px] font-mono text-platinumMuted block">LOCATION ZONE</span>
-                                <a href="https://forms.gle/Pkbtqg6ofxYhAejR9" target="_blank" onclick="event.stopPropagation();" rel="noopener noreferrer" class="text-xs text-blue-400 hover:underline font-mono inline-flex items-center gap-1 mt-0.5">
-                                    <i class="fas fa-location-dot"></i> Negombo Road, Wattala
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-5 sm:p-6 pt-0 font-mono text-xs border-t border-stealthBorder/40 flex justify-between items-center mt-auto">
-                        <span class="text-platinumMuted">Corporate Facility</span>
-                        <span class="text-white font-bold group-hover:translate-x-1 transition-transform">View Details <i class="fas fa-arrow-right text-[10px] ml-1"></i></span>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- PRIVATE CATALOG BANNER CALLOUT -->
-            <div class="glass-stealth rounded-3xl p-6 sm:p-12 border border-stealthBorder text-center relative overflow-hidden">
-                <div class="max-w-2xl mx-auto z-10 relative">
-                    <span class="text-xs font-mono text-platinumMuted uppercase tracking-widest block mb-2">COMPLETE ASSET INVENTORY</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Need Access to Off-Market Land Deals in Sri Lanka?</h2>
-                    <p class="text-platinumMuted text-xs font-light leading-relaxed mb-8">
-                        Our full land database contains active price valuations, legal title status, surveyor blueprints, and confidential seller profiles across Colombo and Wattala.
-                    </p>
-                    <a href="https://forms.gle/Pkbtqg6ofxYhAejR9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-stealthBg font-mono font-bold rounded-xl hover:bg-platinumAccent transition-all uppercase tracking-widest text-xs shadow-2xl">
-                        <i class="fas fa-file-lines text-blue-600"></i> Fill Acquisition Form Online
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- DIRECT INQUIRY MODAL -->
-    <div id="inquiry-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden transition-opacity p-4">
-        <div class="glass-stealth border border-stealthBorder max-w-lg w-full p-6 sm:p-8 rounded-2xl relative shadow-2xl">
-            <button onclick="closeInquiryModal()" class="absolute top-4 right-4 text-platinumMuted hover:text-white p-2">
-                <i class="fas fa-xmark text-lg"></i>
-            </button>
-            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Direct Advisory Inquiry</h3>
-            <p class="text-xs text-platinumMuted mb-6 font-light">
-                Select your preferred consultation channel below. Confidential response guaranteed within 12 hours.
+            <p class="text-base sm:text-lg text-slateink font-normal leading-relaxed max-w-xl">
+              Register your company at Sri Lanka’s landmark commercial towers, automate mail handling and call reception, and access executive boardrooms on demand—advised directly by Elkan Sheal.
             </p>
 
-            <div class="space-y-3 font-mono">
-                <!-- Google Form Button -->
-                <a href="https://forms.gle/Pkbtqg6ofxYhAejR9" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-stealthBg border border-stealthBorder hover:border-purple-500/50 transition-all group">
-                    <div class="flex items-center gap-3">
-                        <i class="fas fa-file-signature text-xl text-purple-400"></i>
-                        <div>
-                            <p class="text-xs text-white font-bold">Buy Your Own House / Land / Office Space</p>
-                            <p class="text-[10px] text-platinumMuted">Submit Acquisition Form</p>
-                        </div>
-                    </div>
-                    <i class="fas fa-chevron-right text-xs text-platinumMuted group-hover:text-white"></i>
-                </a>
-
-                <!-- WhatsApp Button -->
-                <a id="whatsapp-modal-option" href="https://wa.me/94764860557" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-stealthBg border border-stealthBorder hover:border-emerald-500/50 transition-all group">
-                    <div class="flex items-center gap-3">
-                        <i class="fab fa-whatsapp text-2xl text-emerald-400"></i>
-                        <div>
-                            <p class="text-xs text-white font-bold">WhatsApp Direct</p>
-                            <p class="text-[10px] text-platinumMuted">+94 76 486 0557</p>
-                        </div>
-                    </div>
-                    <i class="fas fa-chevron-right text-xs text-platinumMuted group-hover:text-white"></i>
-                </a>
-
-                <!-- Calendar Link -->
-                <a href="https://calendar.app.google/KMNc9qFppPY4mMhZ6" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-stealthBg border border-stealthBorder hover:border-blue-500/50 transition-all group">
-                    <div class="flex items-center gap-3">
-                        <i class="far fa-calendar-alt text-2xl text-blue-400"></i>
-                        <div>
-                            <p class="text-xs text-white font-bold">Book Advisory Meeting</p>
-                            <p class="text-[10px] text-platinumMuted">Schedule Appointment via Google Calendar</p>
-                        </div>
-                    </div>
-                    <i class="fas fa-chevron-right text-xs text-platinumMuted group-hover:text-white"></i>
-                </a>
-
-                <!-- Email Button -->
-                <a href="mailto:edithshamaiah11@gmail.com" class="flex items-center justify-between p-4 rounded-xl bg-stealthBg border border-stealthBorder hover:border-platinumAccent/50 transition-all group">
-                    <div class="flex items-center gap-3">
-                        <i class="far fa-envelope text-2xl text-platinumMuted"></i>
-                        <div>
-                            <p class="text-xs text-white font-bold">Email Consultation</p>
-                            <p class="text-[10px] text-platinumMuted">bondcraftmedia@gmail.com</p>
-                        </div>
-                    </div>
-                    <i class="fas fa-chevron-right text-xs text-platinumMuted group-hover:text-white"></i>
-                </a>
+            <!-- Dual Monochrome Apple Pills -->
+            <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                onclick="navigateTo('workspaces')"
+                class="px-7 py-3.5 rounded-full bg-obsidian hover:bg-obsidian-soft text-white font-semibold text-sm sm:text-base shadow-md shadow-black/10 transition-all duration-300 active:scale-[0.98] text-center"
+              >
+                Explore Plans
+              </button>
+              <button
+                type="button"
+                onclick="navigateTo('contact')"
+                class="px-7 py-3.5 rounded-full bg-softgrey hover:bg-black/10 text-obsidian font-semibold text-sm sm:text-base transition-all duration-300 active:scale-[0.98] text-center"
+              >
+                Consult Elkan
+              </button>
             </div>
-        </div>
-    </div>
+          </div>
 
-    <!-- PROPERTY DETAIL POP-UP MODAL -->
-    <div id="property-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-lg hidden transition-opacity p-4 overflow-y-auto">
-        <div class="glass-stealth border border-stealthBorder max-w-4xl w-full rounded-3xl relative shadow-2xl overflow-hidden my-8">
-            <button onclick="closePropertyModal()" class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-10 h-10 rounded-full bg-stealthBg/80 border border-stealthBorder text-white hover:border-white transition-all flex items-center justify-center">
-                <i class="fas fa-xmark text-lg"></i>
+          <!-- Right Architectural Workspace Visual Card -->
+          <div class="lg:col-span-6">
+            <div class="relative overflow-hidden squircle-xl bg-softgrey aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] shadow-inner">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85"
+                alt="Minimalist Executive Virtual Office & Boardroom in Colombo"
+                onerror="this.src='https://placehold.co/1200x960/E8E8ED/111113?text=Colombo+Executive+Suite'"
+                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+              />
+              <!-- Floating Light Frosted Status Pill -->
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto apple-frosted-badge rounded-2xl px-4 py-3 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-obsidian text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-obsidian">Instant Business Registration • Ready in 24h</p>
+                  <p class="text-[11px] text-slateink">ROC-approved commercial addresses &amp; utility verification</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Asymmetric 4-Tile Apple Bento Grid (Metrics & Core Value) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        <!-- Tile 1 (Wide - 7 Cols): 6 Prime Commercial Hubs -->
+        <div class="md:col-span-7 apple-card squircle-xl p-7 sm:p-8 flex flex-col justify-between space-y-6 transition-transform duration-300 hover:-translate-y-1">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slateink">Commercial Footprint</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-obsidian">6 Prime Colombo &amp; Commercial Hubs</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-canvas border border-black/5 text-xs font-semibold text-obsidian">Colombo 01 • WTC</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-canvas border border-black/5 text-xs font-semibold text-obsidian">Colombo 03 • Kollupitiya</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-canvas border border-black/5 text-xs font-semibold text-obsidian">Colombo 02 • Union Place</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-canvas border border-black/5 text-xs font-semibold text-obsidian">Colombo 07 • Cinnamon Gardens</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-canvas border border-black/5 text-xs font-semibold text-obsidian">Rajagiriya</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-canvas border border-black/5 text-xs font-semibold text-obsidian">Kandy</span>
+          </div>
+        </div>
+
+        <!-- Tile 2 (Narrow - 5 Cols): 24h Activation -->
+        <div class="md:col-span-5 apple-tile-grey squircle-xl p-7 sm:p-8 flex flex-col justify-between space-y-4 transition-transform duration-300 hover:-translate-y-1">
+          <div class="w-10 h-10 rounded-2xl bg-white text-obsidian flex items-center justify-center shadow-sm">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-4xl sm:text-5xl font-bold tracking-tight text-obsidian block">24h</span>
+            <p class="text-sm font-medium text-slateink">Company Registration &amp; Address Activation</p>
+          </div>
+        </div>
+
+        <!-- Tile 3 (Narrow - 5 Cols): 100% ROC Compliant -->
+        <div class="md:col-span-5 apple-tile-grey squircle-xl p-7 sm:p-8 flex flex-col justify-between space-y-4 transition-transform duration-300 hover:-translate-y-1">
+          <div class="w-10 h-10 rounded-2xl bg-white text-obsidian flex items-center justify-center shadow-sm">
+            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-4xl sm:text-5xl font-bold tracking-tight text-obsidian block">100%</span>
+            <p class="text-sm font-medium text-slateink">Registrar of Companies (ROC) Compliant Documentation</p>
+          </div>
+        </div>
+
+        <!-- Tile 4 (Wide - 7 Cols): Zero Overhead -->
+        <div class="md:col-span-7 apple-card squircle-xl p-7 sm:p-8 flex flex-col justify-between space-y-5 transition-transform duration-300 hover:-translate-y-1">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slateink">Operational Agility</span>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-obsidian">Zero Overhead</h2>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-obsidian text-white flex items-center justify-center shrink-0">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <p class="text-sm sm:text-[15px] text-slateink leading-relaxed">
+            Dedicated local receptionists, instant digital mail scanning &amp; courier forwarding, and soundproof executive meeting suites—without multi-year commercial lease lock-ins.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. How Virtual Offices Work: 3-Step Minimalist Horizontal Bento Strip -->
+      <div class="apple-card squircle-2xl p-6 sm:p-9 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-slateink font-semibold">Seamless Onboarding</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-obsidian tracking-tight">How Virtual Offices Work</h2>
+          </div>
+          <button
+            type="button"
+            onclick="navigateTo('workspaces')"
+            class="text-xs font-semibold text-obsidian hover:opacity-70 inline-flex items-center gap-1 transition-opacity"
+          >
+            <span>Compare all packages</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Step 1 -->
+          <div class="rounded-3xl bg-canvas p-6 border border-black/5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-obsidian text-white text-xs font-bold flex items-center justify-center">01</span>
+              <i data-lucide="map-pin" class="w-4 h-4 text-slateink"></i>
+            </div>
+            <h3 class="text-base font-bold text-obsidian">Select Prestigious Address</h3>
+            <p class="text-xs sm:text-sm text-slateink leading-relaxed">
+              Choose a Grade-A commercial landmark in Colombo 01, 02, 03, 07, Rajagiriya, or Kandy tailored to your brand stature.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-3xl bg-canvas p-6 border border-black/5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-obsidian text-white text-xs font-bold flex items-center justify-center">02</span>
+              <i data-lucide="mail-check" class="w-4 h-4 text-slateink"></i>
+            </div>
+            <h3 class="text-base font-bold text-obsidian">Activate Legal &amp; Mail Handling</h3>
+            <p class="text-xs sm:text-sm text-slateink leading-relaxed">
+              Receive ROC-ready lease agreements, tax &amp; bank verification letters, dedicated call answering, and same-day mail scans.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="rounded-3xl bg-canvas p-6 border border-black/5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-full bg-obsidian text-white text-xs font-bold flex items-center justify-center">03</span>
+              <i data-lucide="calendar-check" class="w-4 h-4 text-slateink"></i>
+            </div>
+            <h3 class="text-base font-bold text-obsidian">Book Boardrooms On Demand</h3>
+            <p class="text-xs sm:text-sm text-slateink leading-relaxed">
+              Host investor pitches, client audits, or team sprints in fully equipped private suites with barista service and fiber Wi-Fi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Client Endorsements Carousel (Auto-Advancing Every 5 Seconds) -->
+      <div class="space-y-5 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-slateink font-semibold">Founder &amp; Enterprise Voices</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-obsidian tracking-tight">Trusted by Modern Teams</h2>
+          </div>
+          <!-- Manual Slide Indicators -->
+          <div id="testimonialDots" class="flex items-center gap-2" aria-label="Testimonial pagination"></div>
+        </div>
+
+        <!-- Carousel Viewport -->
+        <div class="overflow-hidden">
+          <div
+            id="testimonialTrack"
+            class="flex transition-transform duration-700 ease-apple-spring"
+          >
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- *******************************************************
+         VIEW 2: VIRTUAL OFFICES (FILTERABLE WORKSPACE CATALOG)
+         ******************************************************* -->
+    <section id="view-workspaces" class="spa-view max-w-6xl mx-auto space-y-8">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="text-xs uppercase tracking-[0.18em] text-slateink font-semibold">Curated Commercial Addresses</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-obsidian">Virtual Office Plans</h1>
+        </div>
+        <p id="workspaceCountText" class="text-sm text-slateink font-medium">
+          Showing 6 of 6 workspace plans
+        </p>
+      </div>
+
+      <!-- Frosted White Filter Bar -->
+      <div class="apple-card squircle-2xl p-5 sm:p-7 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-end">
+
+          <!-- 1. Location District Selector -->
+          <div class="space-y-2">
+            <label for="filterLocation" class="block text-xs font-semibold uppercase tracking-wider text-slateink">
+              Business District
+            </label>
+            <div class="relative">
+              <select
+                id="filterLocation"
+                onchange="applyWorkspaceFilters()"
+                class="w-full appearance-none rounded-2xl bg-canvas border border-black/10 px-4 py-3 pr-10 text-sm font-medium text-obsidian focus:outline-none focus:border-obsidian transition-colors cursor-pointer"
+              >
+                <option value="all">All Locations</option>
+                <option value="Colombo 01">Colombo 01 - Fort / WTC</option>
+                <option value="Colombo 02">Colombo 02 - Union Place</option>
+                <option value="Colombo 03">Colombo 03 - Kollupitiya</option>
+                <option value="Colombo 07">Colombo 07 - Cinnamon Gardens</option>
+                <option value="Rajagiriya">Rajagiriya</option>
+                <option value="Kandy">Kandy</option>
+              </select>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slateink absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+          </div>
+
+          <!-- 2. Workspace Tier Pill Toggles -->
+          <div class="space-y-2">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slateink">Workspace Tier</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-canvas border border-black/5" id="tierFilterGroup">
+              <button
+                type="button"
+                data-tier="all"
+                onclick="setTierFilter('all')"
+                class="tier-pill py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all"
+              >
+                All Tiers
+              </button>
+              <button
+                type="button"
+                data-tier="Registered Address"
+                onclick="setTierFilter('Registered Address')"
+                class="tier-pill py-1.5 px-2.5 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all"
+              >
+                Address Only
+              </button>
+              <button
+                type="button"
+                data-tier="Virtual + Reception"
+                onclick="setTierFilter('Virtual + Reception')"
+                class="tier-pill py-1.5 px-2.5 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all"
+              >
+                + Reception
+              </button>
+              <button
+                type="button"
+                data-tier="Executive Suite"
+                onclick="setTierFilter('Executive Suite')"
+                class="tier-pill py-1.5 px-2.5 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all"
+              >
+                Exec Suite
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Meeting Room Quota Pill Toggles -->
+          <div class="space-y-2">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slateink">Boardroom Quota</span>
+            <div class="grid grid-cols-4 gap-1 p-1.5 rounded-2xl bg-canvas border border-black/5" id="quotaFilterGroup">
+              <button
+                type="button"
+                data-quota="all"
+                onclick="setQuotaFilter('all')"
+                class="quota-pill py-2 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all"
+              >
+                Any
+              </button>
+              <button
+                type="button"
+                data-quota="4"
+                onclick="setQuotaFilter('4')"
+                class="quota-pill py-2 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all"
+              >
+                4h
+              </button>
+              <button
+                type="button"
+                data-quota="10"
+                onclick="setQuotaFilter('10')"
+                class="quota-pill py-2 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all"
+              >
+                10h
+              </button>
+              <button
+                type="button"
+                data-quota="unlimited"
+                onclick="setQuotaFilter('unlimited')"
+                class="quota-pill py-2 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all"
+              >
+                Unlim.
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Max Monthly Retainer Slider (LKR 10,000 - LKR 120,000 / mo) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <label for="filterPrice" class="font-semibold uppercase tracking-wider text-slateink">Max Retainer</label>
+              <span id="priceDisplay" class="font-bold text-obsidian text-sm">LKR 120,000 / mo</span>
+            </div>
+            <div class="py-2.5">
+              <input
+                type="range"
+                id="filterPrice"
+                min="10000"
+                max="120000"
+                step="5000"
+                value="120000"
+                oninput="applyWorkspaceFilters()"
+                class="apple-slider"
+              />
+              <div class="flex justify-between text-[11px] text-slateink mt-1.5">
+                <span>LKR 10,000</span>
+                <span>LKR 120,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Footer Row -->
+        <div class="pt-3 border-t border-black/5 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-slateink">Select any workspace package to inspect gallery, English / සිංහල details &amp; ROC compliance perks.</span>
+          <button
+            type="button"
+            onclick="resetWorkspaceFilters()"
+            class="text-xs font-semibold text-obsidian hover:opacity-70 transition-opacity flex items-center gap-1.5"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Workspaces Grid (6 Packages) -->
+      <div id="workspacesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="emptyWorkspacesState" class="hidden apple-card squircle-2xl p-12 text-center space-y-4">
+        <p class="text-lg font-bold text-obsidian">No virtual office plans match your exact filter criteria.</p>
+        <p class="text-sm text-slateink max-w-md mx-auto">Try increasing your monthly LKR budget or resetting the district and boardroom filters.</p>
+        <button
+          type="button"
+          onclick="resetWorkspaceFilters()"
+          class="px-6 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-obsidian-soft transition-colors"
+        >
+          Show All Virtual Offices
+        </button>
+      </div>
+    </section>
+
+    <!-- *******************************************************
+         VIEW 3: CONTACT (MINIMALIST MONOCHROME SPLIT SQUIRCLE)
+         ******************************************************* -->
+    <section id="view-contact" class="spa-view max-w-5xl mx-auto">
+      <div class="text-center space-y-1.5 mb-8">
+        <p class="text-xs uppercase tracking-[0.18em] text-slateink font-semibold">Direct Workspace Advisory</p>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-obsidian">Consult Elkan Sheal</h1>
+      </div>
+
+      <!-- Outer Split Squircle Container -->
+      <div class="apple-card squircle-2xl p-3 sm:p-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+          <!-- Left Panel: Sleek Obsidian-Black Squircle Card -->
+          <div class="lg:col-span-5 squircle-xl bg-obsidian text-white p-7 sm:p-9 flex flex-col justify-between min-h-[390px] sm:min-h-[480px]">
+            <div class="space-y-3">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-white/90">
+                Colombo Desk
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Direct Contact</h2>
+              <p class="text-sm text-white/70 leading-relaxed">
+                Reach out to Elkan Sheal for instant virtual office activation, Registrar of Companies address documentation, or private boardroom bookings.
+              </p>
+            </div>
+
+            <!-- Direct Contact Links -->
+            <div class="space-y-4 my-8">
+              <a
+                href="tel:+94740396992"
+                class="flex items-center gap-3.5 text-sm sm:text-base text-white/90 hover:text-white transition-colors group"
+              >
+                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-obsidian transition-colors">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </span>
+                <span>+94 74 039 6992</span>
+              </a>
+
+              <a
+                href="mailto:elkan@elkansheal.lk"
+                class="flex items-center gap-3.5 text-sm sm:text-base text-white/90 hover:text-white transition-colors group"
+              >
+                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-obsidian transition-colors">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </span>
+                <span>elkan@elkansheal.lk</span>
+              </a>
+
+              <a
+                href="https://linkedin.com/in/elkansheal"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3.5 text-sm sm:text-base text-white/90 hover:text-white transition-colors group"
+              >
+                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-obsidian transition-colors">
+                  <i data-lucide="linkedin" class="w-4 h-4"></i>
+                </span>
+                <span>linkedin.com/in/elkansheal</span>
+              </a>
+            </div>
+
+            <!-- Bottom Social Icon Buttons -->
+            <div class="flex items-center gap-3 pt-2">
+              <a
+                href="https://wa.me/94740396992"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-obsidian text-white flex items-center justify-center transition-all duration-300"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="https://instagram.com/elkansheal.lk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-obsidian text-white flex items-center justify-center transition-all duration-300"
+              >
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="https://linkedin.com/in/elkansheal"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-obsidian text-white flex items-center justify-center transition-all duration-300"
+              >
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Panel: Pure White Squircle Form -->
+          <div class="lg:col-span-7 bg-white squircle-xl p-6 sm:p-10 flex flex-col justify-center">
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+              <!-- Row 1: First & Last Name -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="firstName" class="block text-xs font-semibold text-obsidian mb-1.5">First Name</label>
+                  <input type="text" id="firstName" required placeholder="Kavinda" class="apple-input" />
+                </div>
+                <div>
+                  <label for="lastName" class="block text-xs font-semibold text-obsidian mb-1.5">Last Name</label>
+                  <input type="text" id="lastName" required placeholder="Perera" class="apple-input" />
+                </div>
+              </div>
+
+              <!-- Row 2: Email & Phone -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="emailInput" class="block text-xs font-semibold text-obsidian mb-1.5">Work Email</label>
+                  <input type="email" id="emailInput" required placeholder="founder@company.lk" class="apple-input" />
+                </div>
+                <div>
+                  <label for="phoneInput" class="block text-xs font-semibold text-obsidian mb-1.5">Phone / WhatsApp</label>
+                  <input type="tel" id="phoneInput" required value="+94 " class="apple-input" />
+                </div>
+              </div>
+
+              <!-- Row 3: Subject Selector Pills -->
+              <div class="space-y-2.5">
+                <span class="block text-xs font-semibold text-obsidian">Select Workspace Plan or Inquiry</span>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-canvas border border-black/5 cursor-pointer text-obsidian font-medium hover:border-black/20">
+                    <input type="radio" name="subject" value="Registered Address" checked class="accent-[#111113] w-3.5 h-3.5" />
+                    <span>Registered Address</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-canvas border border-black/5 cursor-pointer text-obsidian font-medium hover:border-black/20">
+                    <input type="radio" name="subject" value="Virtual + Reception" class="accent-[#111113] w-3.5 h-3.5" />
+                    <span>Virtual + Reception</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-canvas border border-black/5 cursor-pointer text-obsidian font-medium hover:border-black/20">
+                    <input type="radio" name="subject" value="Boardroom Booking" class="accent-[#111113] w-3.5 h-3.5" />
+                    <span>Boardroom Booking</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-canvas border border-black/5 cursor-pointer text-obsidian font-medium hover:border-black/20">
+                    <input type="radio" name="subject" value="Custom Corporate Plan" class="accent-[#111113] w-3.5 h-3.5" />
+                    <span>Custom Corporate Plan</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Row 4: Message -->
+              <div>
+                <label for="messageInput" class="block text-xs font-semibold text-obsidian mb-1.5">Company &amp; Requirements</label>
+                <textarea
+                  id="messageInput"
+                  rows="3"
+                  required
+                  placeholder="Share your preferred Colombo district, team size, or registration timeline..."
+                  class="apple-input resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Submit Action + Inline Confirmation -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <div id="formConfirmation" class="text-xs font-semibold text-obsidian opacity-0 transition-opacity duration-300 flex items-center gap-1.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span>Request received. Elkan Sheal will reply shortly.</span>
+                </div>
+
+                <button
+                  type="submit"
+                  class="sm:ml-auto px-8 py-3.5 rounded-full bg-obsidian hover:bg-obsidian-soft text-white font-semibold text-sm shadow-md shadow-black/10 transition-all duration-300 active:scale-[0.98]"
+                >
+                  Send Inquiry
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MINIMALIST FOOTER (PRESENT ACROSS ALL VIEWS)
+       ========================================================= -->
+  <footer class="border-t border-black/10 py-6 px-4 sm:px-6 text-center text-xs text-slateink space-y-2">
+    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-medium">
+      <a href="tel:+94740396992" class="hover:text-obsidian transition-colors">+94 74 039 6992</a>
+      <span class="opacity-40">•</span>
+      <a href="mailto:elkan@elkansheal.lk" class="hover:text-obsidian transition-colors">elkan@elkansheal.lk</a>
+      <span class="opacity-40">•</span>
+      <a href="https://instagram.com/elkansheal.lk" target="_blank" rel="noopener noreferrer" class="hover:text-obsidian transition-colors">@elkansheal.lk</a>
+    </div>
+    <p class="text-slateink/75">&copy; 2026 Elkan Sheal. Virtual Office &amp; Workspace Advisory.</p>
+  </footer>
+
+  <!-- =========================================================
+       VIRTUAL OFFICE DETAIL SQUIRCLE MODAL (FROSTED LIGHT)
+       ========================================================= -->
+  <div
+    id="workspaceModal"
+    onclick="handleModalBackdropClick(event)"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div
+      id="modalCard"
+      class="modal-squircle relative w-full max-w-5xl bg-white squircle-2xl border border-black/10 overflow-hidden shadow-2xl my-auto"
+    >
+      <!-- Top-Right Frosted Circle Close Button -->
+      <button
+        type="button"
+        onclick="closeWorkspaceModal()"
+        aria-label="Close workspace details"
+        class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full apple-frosted-badge text-obsidian hover:bg-obsidian hover:text-white flex items-center justify-center transition-all duration-200"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Side: Interactive Multi-Photo Gallery -->
+        <div class="lg:col-span-6 relative bg-softgrey min-h-[270px] sm:min-h-[380px] lg:min-h-[530px] flex flex-col justify-between overflow-hidden">
+          <img
+            id="modalGalleryImg"
+            src=""
+            alt="Virtual office space preview"
+            onerror="this.src='https://placehold.co/900x700/E8E8ED/111113?text=Executive+Workspace'"
+            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15 pointer-events-none"></div>
+
+          <!-- Top Left Tier Pill -->
+          <div class="relative z-10 p-5 flex items-center gap-2">
+            <span id="modalTierBadge" class="px-3.5 py-1.5 rounded-full apple-frosted-badge text-xs font-bold text-obsidian">
+              Executive Suite
+            </span>
+            <span class="px-3 py-1.5 rounded-full bg-obsidian text-white text-xs font-semibold">
+              ROC Verified
+            </span>
+          </div>
+
+          <!-- Bottom Gallery Controls & Thumbnail Dots -->
+          <div class="relative z-10 p-5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="prevModalImage()"
+                aria-label="Previous photo"
+                class="w-9 h-9 rounded-full apple-frosted-badge text-obsidian hover:bg-obsidian hover:text-white flex items-center justify-center transition-colors"
+              >
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button
+                type="button"
+                onclick="nextModalImage()"
+                aria-label="Next photo"
+                class="w-9 h-9 rounded-full apple-frosted-badge text-obsidian hover:bg-obsidian hover:text-white flex items-center justify-center transition-colors"
+              >
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div id="modalGalleryDots" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full apple-frosted-badge"></div>
+          </div>
+        </div>
+
+        <!-- Right Side: Plan Details, Bilingual Toggle, Amenities & CTAs -->
+        <div class="lg:col-span-6 p-6 sm:p-8 lg:p-9 flex flex-col justify-between space-y-6 max-h-[82vh] lg:max-h-[600px] overflow-y-auto bg-white">
+          <div class="space-y-5">
+            <!-- District & Title -->
+            <div class="pr-10 space-y-1">
+              <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slateink">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-obsidian"></i>
+                <span id="modalLocation">Colombo 01 - Fort / WTC</span>
+              </div>
+              <h2 id="modalTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-obsidian">
+                WTC West Tower Virtual Flagship
+              </h2>
+            </div>
+
+            <!-- Monthly Retainer & Included Quota Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3.5 px-4 rounded-2xl bg-canvas border border-black/5">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-slateink block">Monthly Retainer</span>
+                <span id="modalPrice" class="text-xl font-bold text-obsidian">LKR 45,000 / mo</span>
+              </div>
+              <div class="flex items-center gap-4 text-xs sm:text-sm font-medium text-obsidian">
+                <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-slateink"></i> <span id="modalQuota">10 hrs/mo</span></span>
+                <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-4 h-4 text-slateink"></i> <span id="modalMail">Daily Scan</span></span>
+              </div>
+            </div>
+
+            <!-- Bilingual Description (EN | සිංහල) -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slateink">Package Overview</span>
+                <div class="inline-flex p-0.5 rounded-full bg-canvas border border-black/10 text-xs">
+                  <button
+                    type="button"
+                    id="langBtnEn"
+                    onclick="setModalLanguage('en')"
+                    class="px-3 py-1 rounded-full font-semibold bg-obsidian text-white transition-all"
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    id="langBtnSi"
+                    onclick="setModalLanguage('si')"
+                    class="px-3 py-1 rounded-full font-sinhala font-medium text-slateink hover:text-obsidian transition-all"
+                  >
+                    සිංහල
+                  </button>
+                </div>
+              </div>
+
+              <p id="modalDescEn" class="text-sm text-slateink leading-relaxed"></p>
+              <p id="modalDescSi" class="hidden font-sinhala text-sm text-slateink leading-relaxed"></p>
+            </div>
+
+            <!-- Included Amenities & Business Landmarks -->
+            <div class="space-y-2.5">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-slateink">Included Amenities &amp; Transit Access</span>
+              <div id="modalAmenities" class="flex flex-wrap gap-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="pt-4 border-t border-black/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <a
+              href="tel:+94740396992"
+              class="py-3 px-4 rounded-full bg-obsidian hover:bg-obsidian-soft text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+            >
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              <span>Call Now</span>
+            </a>
+
+            <a
+              id="modalWhatsappBtn"
+              href="https://wa.me/94740396992"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3 px-4 rounded-full bg-canvas hover:bg-softgrey border border-black/10 text-obsidian font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              id="modalSelectBtn"
+              onclick="selectCurrentWorkspacePlan()"
+              class="py-3 px-4 rounded-full bg-softgrey hover:bg-black/15 text-obsidian font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+            >
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>Select This Address</span>
             </button>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12">
-                <!-- Image Side -->
-                <div class="lg:col-span-6 relative min-h-[250px] lg:min-h-[480px]">
-                    <img id="modal-prop-image" src="" alt="Property Preview" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-stealthBg via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-stealthBg"></div>
-                    <span id="modal-prop-tag" class="absolute top-4 left-4 sm:top-6 sm:left-6 px-3.5 py-1.5 bg-stealthBg/90 backdrop-blur-md text-white border border-stealthBorder rounded-lg text-[9px] sm:text-[10px] font-mono uppercase tracking-widest font-bold">
-                    </span>
-                </div>
-
-                <!-- Info Side -->
-                <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-stealthCard/90">
-                    <div>
-                        <span id="modal-prop-category" class="text-xs font-mono text-platinumMuted uppercase tracking-widest block mb-2"></span>
-                        <h2 id="modal-prop-title" class="text-2xl sm:text-3xl font-bold text-white mb-4"></h2>
-                        <p id="modal-prop-desc" class="text-platinumMuted text-xs font-light leading-relaxed mb-6"></p>
-
-                        <div class="grid grid-cols-2 gap-4 border-y border-stealthBorder/60 py-4 mb-6 font-mono text-xs">
-                            <div>
-                                <span class="text-platinumMuted block text-[10px] uppercase">Zoning / Type</span>
-                                <span id="modal-prop-zoning" class="text-white font-bold"></span>
-                            </div>
-                            <div>
-                                <span class="text-platinumMuted block text-[10px] uppercase">Acreage / Area</span>
-                                <span id="modal-prop-acreage" class="text-white font-bold"></span>
-                            </div>
-                            <div class="col-span-2">
-                                <span class="text-platinumMuted block text-[10px] uppercase">Location Zone Link</span>
-                                <a id="modal-prop-location-link" href="https://forms.gle/7EX8SuT2Do4eVQnc9" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-400 hover:underline font-bold inline-flex items-center gap-1.5 mt-1">
-                                    <i class="fas fa-location-dot"></i> <span id="modal-prop-location"></span>
-                                </a>
-                            </div>
-                            <div>
-                                <span class="text-platinumMuted block text-[10px] uppercase">Title Status</span>
-                                <span id="modal-prop-status" class="text-emerald-400 font-bold"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button onclick="closePropertyModal(); openInquiryModal('land');" class="w-full py-3.5 sm:py-4 bg-white text-stealthBg font-mono font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-platinumAccent transition-all text-center">
-                        Request Full Dossier / Acquire
-                    </button>
-                </div>
-            </div>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-stealthBorder bg-stealthBg py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center text-xs font-mono text-platinumMuted gap-4">
-            <p>&copy; 2026 Elkan Sheal Samuel. All Rights Reserved.</p>
-            <p class="uppercase tracking-widest text-[10px]">Real Estate Advisory & Investments • Colombo & Wattala, Sri Lanka</p>
-        </div>
-    </footer>
+  <!-- =========================================================
+       APPLICATION LOGIC & VIRTUAL OFFICE CATALOG DATA
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DATA: 6 CURATED VIRTUAL OFFICE & WORKSPACE PACKAGES
+    // ---------------------------------------------------------
+    const workspacesData = [
+      {
+        id: 1,
+        title: "WTC West Tower Virtual Flagship",
+        location: "Colombo 01",
+        districtLabel: "Colombo 01 - Fort / WTC",
+        tier: "Executive Suite",
+        quotaKey: "unlimited",
+        quotaLabel: "Unlimited Access",
+        mailLabel: "Scan + Courier",
+        price: 95000,
+        images: [
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85"
+        ],
+        descEn: "Establish your corporate headquarters at the World Trade Center, Colombo 01. Includes full ROC company registration support, dedicated 011 telephone answering in your company name, priority mail scanning, and unlimited executive lounge & boardroom privileges.",
+        descSi: "කොළඹ 01 ලෝක වෙළඳ මධ්‍යස්ථානයේ (WTC) ඔබේ ව්‍යාපාරික මූලස්ථානය ස්ථාපිත කරන්න. සමාගම් ලියාපදිංචි (ROC) ලේඛන, කැපවූ දුරකථන පිළිගැනීමේ සේවාව, ලිපි ස්කෑන් කිරීම සහ අසීමිත රැස්වීම් ශාලා පහසුකම් ඇතුළත් වේ.",
+        amenities: [
+          "ROC & Tax Registration Ready",
+          "Dedicated 011 Receptionist Line",
+          "Unlimited Boardroom & Lounge Hours",
+          "Adjacent to Port City & Central Bank"
+        ]
+      },
+      {
+        id: 2,
+        title: "Kollupitiya Sea-View Virtual + Reception",
+        location: "Colombo 03",
+        districtLabel: "Colombo 03 - Kollupitiya",
+        tier: "Virtual + Reception",
+        quotaKey: "10",
+        quotaLabel: "10 hrs/mo",
+        mailLabel: "Same-Day Scan",
+        price: 42000,
+        images: [
+          "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=85"
+        ],
+        descEn: "A prestigious Galle Road & Marine Drive business address tailored for tech startups, consultancies, and regional branch offices. Includes bilingual receptionist call forwarding, digital mail dashboard, and 10 monthly hours in ocean-facing meeting suites.",
+        descSi: "තාක්ෂණික සමාගම් සහ උපදේශන ආයතන සඳහා කොළඹ 03 ගාලු පාරේ කීර්තිමත් ව්‍යාපාරික ලිපිනයකි. පිළිගැනීමේ නිලධාරී සේවාව, ඩිජිටල් ලිපි කළමනාකරණය සහ මසකට පැය 10ක රැස්වීම් ශාලා පහසුකම් ඇත.",
+        amenities: [
+          "Galle Road Commercial Address",
+          "10 Hours Glass Boardroom Access",
+          "Call Answering & Instant WhatsApp Alerts",
+          "3 min to Marino Mall & Embassies"
+        ]
+      },
+      {
+        id: 3,
+        title: "Union Place Corporate Registered Desk",
+        location: "Colombo 02",
+        districtLabel: "Colombo 02 - Union Place",
+        tier: "Registered Address",
+        quotaKey: "4",
+        quotaLabel: "4 hrs/mo",
+        mailLabel: "Digital Mailroom",
+        price: 18500,
+        images: [
+          "https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+        ],
+        descEn: "Streamlined statutory business address in the heart of Colombo 02’s corporate belt. Ideal for newly incorporated Pvt Ltd companies needing ROC-compliant lease proof, bank account opening verification, and 4 hours of monthly client meeting room access.",
+        descSi: "කොළඹ 02 වාණිජ කලාපයේ නීත්‍යානුකූල ව්‍යාපාරික ලිපිනයකි. නව සමාගම් ලියාපදිංචිය (Pvt Ltd), බැංකු ගිණුම් තහවුරු කිරීම සහ මසකට පැය 4ක රැස්වීම් කාමර පහසුකම් සඳහා ඉතා සුදුසුය.",
+        amenities: [
+          "24-Hour ROC Lease Documentation",
+          "4 Hours Private Meeting Room",
+          "Parcel & Courier Custody",
+          "2 min to Colombo City Centre (CCC)"
+        ]
+      },
+      {
+        id: 4,
+        title: "Cinnamon Gardens Boutique Advisory Suite",
+        location: "Colombo 07",
+        districtLabel: "Colombo 07 - Cinnamon Gardens",
+        tier: "Executive Suite",
+        quotaKey: "unlimited",
+        quotaLabel: "Unlimited Access",
+        mailLabel: "Concierge + Scan",
+        price: 115000,
+        images: [
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1497366412874-3415097a27e7?auto=format&fit=crop&w=1200&q=85"
+        ],
+        descEn: "Ultra-discreet Colombo 07 address designed for venture funds, law practices, and private family offices. Features an architectural timber-and-glass villa setting, private driveway parking, concierge reception, and unlimited executive suite scheduling.",
+        descSi: "ආයෝජන අරමුදල්, නීති ආයතන සහ පෞද්ගලික කාර්යාල සඳහා කොළඹ 07 කුරුඳුවත්තේ සුවිශේෂී ලිපිනයකි. පෞද්ගලික වාහන නැවැත්වීම, පිළිගැනීමේ සේවාව සහ අසීමිත විධායක රැස්වීම් ශාලා පහසුකම් ඇත.",
+        amenities: [
+          "Prestigious Colombo 07 Postal Code",
+          "Unlimited Private Boardroom & Garden Lounge",
+          "Dedicated Concierge & Barista Hosting",
+          "4 min to Independence Square"
+        ]
+      },
+      {
+        id: 5,
+        title: "Rajagiriya Parliament Road Growth Hub",
+        location: "Rajagiriya",
+        districtLabel: "Rajagiriya",
+        tier: "Virtual + Reception",
+        quotaKey: "10",
+        quotaLabel: "10 hrs/mo",
+        mailLabel: "Same-Day Scan",
+        price: 29000,
+        images: [
+          "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=85"
+        ],
+        descEn: "Conveniently positioned along Sri Jayawardenepura Mawatha with effortless access to Battaramulla ministries and Colombo 08. Includes call handling, mail forwarding, high-speed fiber day passes, and 10 hours of modern conference room time.",
+        descSi: "ශ්‍රී ජයවර්ධනපුර මාවතේ බත්තරමුල්ල රාජ්‍ය ආයතන සහ කොළඹ 08ට පහසුවෙන් ළඟා විය හැකි ව්‍යාපාරික ලිපිනයකි. දුරකථන පිළිගැනීම, ලිපි යොමු කිරීම සහ මසකට පැය 10ක සම්මන්ත්‍රණ ශාලා පහසුකම් ඇත.",
+        amenities: [
+          "Sri Jayawardenepura Mawatha Frontage",
+          "10 Hours AV-Equipped Conference Room",
+          "Visitor Parking & Reception Desk",
+          "5 min to Battaramulla & Waters Edge"
+        ]
+      },
+      {
+        id: 6,
+        title: "Kandy Hill-Capital Registered Office",
+        location: "Kandy",
+        districtLabel: "Kandy",
+        tier: "Registered Address",
+        quotaKey: "4",
+        quotaLabel: "4 hrs/mo",
+        mailLabel: "Digital Mailroom",
+        price: 14000,
+        images: [
+          "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=85"
+        ],
+        descEn: "Establish a Central Province regional presence in Kandy City Centre without maintaining full-time staff. Includes statutory address registration, courier receipt, digital PDF mail alerts, and 4 hours of private client meeting space.",
+        descSi: "පූර්ණ කාලීන කාර්ය මණ්ඩලයක් නොමැතිව මහනුවර නගර මධ්‍යයේ මධ්‍යම පළාත් කලාපීය කාර්යාලයක් පිහිටුවන්න. ව්‍යාපාර ලියාපදිංචි ලිපිනය, ඩිජිටල් ලිපි දැනුම්දීම් සහ මසකට පැය 4ක රැස්වීම් කාමර පහසුකම් ඇත.",
+        amenities: [
+          "Central Kandy Commercial District",
+          "4 Hours Private Consultation Room",
+          "Same-Day PDF Mail Scanning",
+          "5 min to Kandy City Centre"
+        ]
+      }
+    ];
 
-    <!-- Interactive Script -->
-    <script>
-        // Property Database for Pop-ups in Sri Lanka (Colombo & Wattala)
-        const propertiesData = [
-            {
-                title: "Colombo Port City View Plot",
-                category: "Commercial High-Rise",
-                tag: "COLOMBO 03 • 2.4 ACRES",
-                image: "https://images.unsplash.com/photo-1577495508048-b635879837f1?q=80&w=1200&auto=format&fit=crop",
-                desc: "Prime corner parcel in Colombo 03 overlooking Port City and Galle Face Green. Zoned for high-density mixed-use development, commercial headquarters, or luxury commercial towers.",
-                zoning: "Commercial / High-Rise",
-                acreage: "2.4 Prime Acres",
-                location: "Galle Road, Colombo 03, Sri Lanka",
-                status: "Clear Title Verified"
-            },
-            {
-                title: "Wattala Canal-Side Estate Land",
-                category: "Private Enclave",
-                tag: "WATTALA • 1.8 ACRES",
-                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop",
-                desc: "Fully secluded residential land parcel running along Hamilton Canal in Wattala. Ideal for private gated luxury villas or residential compound.",
-                zoning: "Private Residential",
-                acreage: "1.8 Acres Plot",
-                location: "Canal Road, Wattala, Sri Lanka",
-                status: "Off-Market Secured"
-            },
-            {
-                title: "Union Place Executive Tower Floor",
-                category: "Corporate Office Space",
-                tag: "COLOMBO 02 • 15,000 SQFT",
-                image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop",
-                desc: "Grade-A office floor space located in Union Place, Colombo 02. Outfitted with high-speed telecom links, modern conference suites, and dedicated parking.",
-                zoning: "Office Commercial",
-                acreage: "15,000 Sq. Ft.",
-                location: "Union Place, Colombo 02, Sri Lanka",
-                status: "Ready for Lease / Purchase"
-            },
-            {
-                title: "Pegasus Reef Coastal Land",
-                category: "Oceanfront Land",
-                tag: "WATTALA BEACH • 5.5 ACRES",
-                image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop",
-                desc: "Elevated coastal parcel with direct beach access in Wattala. Ideal for hospitality projects, boutique beach resorts, or commercial development.",
-                zoning: "Boutique Resort/Villa",
-                acreage: "5.5 Acres",
-                location: "Hendala Beach Road, Wattala, Sri Lanka",
-                status: "Verified Title"
-            },
-            {
-                title: "Colombo Highway Link Hub",
-                category: "Commercial Logistics",
-                tag: "WATTALA HUB • 12 ACRES",
-                image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200&auto=format&fit=crop",
-                desc: "Strategic industrial and commercial land parcel adjacent to the Colombo - Katunayake Expressway entrance in Wattala.",
-                zoning: "Commercial / Logistics",
-                acreage: "12.0 Acres",
-                location: "Expressway Interchange, Wattala, Sri Lanka",
-                status: "Zoned & Approved"
-            },
-            {
-                title: "Negombo Road Commercial HQ",
-                category: "Office Building",
-                tag: "WATTALA TOWN • 8,500 SQFT",
-                image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop",
-                desc: "Prime multi-story commercial office building in central Wattala facing main Negombo Road with prime road frontage and private parking.",
-                zoning: "Office & Retail",
-                acreage: "8,500 Sq. Ft.",
-                location: "Negombo Road, Wattala, Sri Lanka",
-                status: "Verified Title"
-            }
-        ];
+    // ---------------------------------------------------------
+    // 2. DATA: 6 CLIENT ENDORSEMENTS (TESTIMONIALS)
+    // ---------------------------------------------------------
+    const testimonialsData = [
+      {
+        quote: "Elkan set up our WTC Colombo 01 virtual office in under 24 hours. Our ROC registration and corporate bank account approval went through without a single hitch.",
+        author: "Chaminda Jayasuriya",
+        role: "Founder, Ceylon FinTech Labs"
+      },
+      {
+        quote: "Having a Colombo 03 receptionist answer calls in our company name while our engineering team works remotely across Sri Lanka elevated our credibility overnight.",
+        author: "Natasha Perera",
+        role: "Managing Director, Studio Kola"
+      },
+      {
+        quote: "We saved over LKR 350,000 a month by switching from a traditional lease to Elkan's Kollupitiya Virtual + Reception plan, while still hosting board meetings every week.",
+        author: "Rohan Wickramaratne",
+        role: "Partner, SouthAsia Advisory"
+      },
+      {
+        quote: "As an overseas founder incorporating in Sri Lanka, Elkan handled every legal address document, mail scan, and courier dispatch with Apple-like precision.",
+        author: "Sarah De Alwis",
+        role: "CEO, Serendib Digital (Singapore & Colombo)"
+      },
+      {
+        quote: "The Cinnamon Gardens executive suite feels like a private members' club. Our international clients are consistently impressed whenever we book the boardroom.",
+        author: "Dilshan Fernando",
+        role: "Principal, Aurelia Capital"
+      },
+      {
+        quote: "Clean pricing, zero hidden retainers, and immediate WhatsApp support whenever we need extra meeting room hours in Rajagiriya or Colombo 02.",
+        author: "Tharindu Bandara",
+        role: "Co-Founder, CloudScale Lanka"
+      }
+    ];
 
-        function navigate(pageId) {
-            const views = document.querySelectorAll('.page-view');
-            views.forEach(view => view.classList.remove('active'));
+    // ---------------------------------------------------------
+    // 3. SPA NAVIGATION LOGIC
+    // ---------------------------------------------------------
+    let currentView = 'overview';
 
-            const target = document.getElementById(pageId);
-            if (target) {
-                target.classList.add('active');
-            }
+    function navigateTo(viewName) {
+      if (!['overview', 'workspaces', 'contact'].includes(viewName)) return;
+      currentView = viewName;
 
-            const links = document.querySelectorAll('.nav-link');
-            links.forEach(link => {
-                if (link.getAttribute('data-target') === pageId) {
-                    link.classList.add('text-white', 'border-b', 'border-platinumAccent');
-                    link.classList.remove('text-platinumMuted');
-                } else {
-                    link.classList.remove('text-white', 'border-b', 'border-platinumAccent');
-                    link.classList.add('text-platinumMuted');
-                }
-            });
+      // Toggle views
+      document.querySelectorAll('.spa-view').forEach((sec) => {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        void target.offsetWidth;
+        target.classList.add('active');
+      }
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Update Desktop Segmented Pill Nav
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        const isMatch = btn.dataset.nav === viewName;
+        if (isMatch) {
+          btn.className = 'nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-obsidian shadow-sm transition-all duration-200';
+        } else {
+          btn.className = 'nav-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slateink hover:text-obsidian transition-all duration-200';
         }
+      });
 
-        // Category Filter Logic
-        function filterCategory(category, button) {
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => {
-                btn.className = 'filter-btn px-3 sm:px-4 py-2 rounded-lg glass-stealth text-platinumMuted hover:text-white border border-stealthBorder transition-all';
-            });
-            button.className = 'filter-btn px-3 sm:px-4 py-2 rounded-lg bg-white text-stealthBg font-semibold shadow-lg transition-all';
-
-            // Show/Hide Flagship Hero card based on category selection
-            const flagshipHero = document.getElementById('flagship-hero-card');
-            if (category === 'all') {
-                flagshipHero.style.display = 'block';
-            } else {
-                flagshipHero.style.display = 'none';
-            }
-
-            // Filter portfolio grid items
-            const cards = document.querySelectorAll('.property-card:not(#flagship-hero-card)');
-            cards.forEach(card => {
-                if (category === 'all' || card.classList.contains(category)) {
-                    card.classList.remove('hidden-card');
-                } else {
-                    card.classList.add('hidden-card');
-                }
-            });
+      // Update Mobile Nav
+      document.querySelectorAll('.mobile-nav-link').forEach((btn) => {
+        const isMatch = btn.dataset.navMobile === viewName;
+        const icon = btn.querySelector('svg');
+        if (isMatch) {
+          btn.classList.add('bg-obsidian', 'text-white', 'font-semibold');
+          btn.classList.remove('text-slateink', 'font-medium');
+          if (icon) icon.classList.remove('opacity-40');
+        } else {
+          btn.classList.remove('bg-obsidian', 'text-white', 'font-semibold');
+          btn.classList.add('text-slateink', 'font-medium');
+          if (icon) icon.classList.add('opacity-40');
         }
+      });
 
-        // Open Modal with Context
-        function openInquiryModal(context = 'all') {
-            const modal = document.getElementById('inquiry-modal');
-            const whatsappOption = document.getElementById('whatsapp-modal-option');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-            if (context === 'land') {
-                whatsappOption.classList.add('hidden');
-            } else {
-                whatsappOption.classList.remove('hidden');
-            }
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobileMenuDrawer');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
 
-            modal.classList.remove('hidden');
-        }
+      const shouldOpen = typeof forceState === 'boolean'
+        ? forceState
+        : drawer.classList.contains('hidden');
 
-        function closeInquiryModal() {
-            document.getElementById('inquiry-modal').classList.add('hidden');
-        }
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
 
-        // Property Detail Pop-Up Modal Controls
-        function openPropertyDetail(index) {
-            const data = propertiesData[index];
-            if (!data) return;
+    // ---------------------------------------------------------
+    // 4. TESTIMONIALS AUTO-SLIDER (5 SECONDS PER SLIDE)
+    // ---------------------------------------------------------
+    let testimonialIndex = 0;
+    let testimonialTimer = null;
 
-            document.getElementById('modal-prop-image').src = data.image;
-            document.getElementById('modal-prop-tag').innerText = data.tag;
-            document.getElementById('modal-prop-category').innerText = data.category;
-            document.getElementById('modal-prop-title').innerText = data.title;
-            document.getElementById('modal-prop-desc').innerText = data.desc;
-            document.getElementById('modal-prop-zoning').innerText = data.zoning;
-            document.getElementById('modal-prop-acreage').innerText = data.acreage;
-            document.getElementById('modal-prop-location').innerText = data.location;
-            document.getElementById('modal-prop-status').innerText = data.status;
+    function getVisibleTestimonialsCount() {
+      return window.innerWidth >= 768 ? 2 : 1;
+    }
 
-            document.getElementById('property-modal').classList.remove('hidden');
-        }
+    function renderTestimonials() {
+      const track = document.getElementById('testimonialTrack');
+      const dotsContainer = document.getElementById('testimonialDots');
+      const visibleCount = getVisibleTestimonialsCount();
+      const totalSlides = Math.ceil(testimonialsData.length / visibleCount);
 
-        function closePropertyModal() {
-            document.getElementById('property-modal').classList.add('hidden');
-        }
+      if (testimonialIndex >= totalSlides) testimonialIndex = 0;
 
-        // Mobile Menu Controls
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+      track.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const slideGroup = document.createElement('div');
+        slideGroup.className = 'w-full flex-shrink-0 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 px-0.5';
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+        const slice = testimonialsData.slice(i * visibleCount, i * visibleCount + visibleCount);
+        slice.forEach((item) => {
+          slideGroup.innerHTML += `
+            <div class="apple-card squircle-xl p-6 sm:p-7 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <i data-lucide="quote" class="w-5 h-5 text-obsidian opacity-30"></i>
+                <p class="text-sm sm:text-[15px] text-obsidian/90 leading-relaxed font-normal">
+                  "${item.quote}"
+                </p>
+              </div>
+              <div class="pt-3 border-t border-black/5 flex items-center justify-between">
+                <div>
+                  <p class="text-xs sm:text-sm font-bold text-obsidian">${item.author}</p>
+                  <p class="text-[11px] text-slateink">${item.role}</p>
+                </div>
+              </div>
+            </div>
+          `;
         });
+        track.appendChild(slideGroup);
+      }
 
-        function closeMobileMenu() {
-            mobileMenu.classList.add('hidden');
-        }
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.ariaLabel = `Go to endorsement slide ${i + 1}`;
+        dot.onclick = () => {
+          testimonialIndex = i;
+          updateTestimonialPosition();
+          restartTestimonialTimer();
+        };
+        dot.className = i === testimonialIndex
+          ? 'h-2 w-6 rounded-full bg-obsidian transition-all duration-300'
+          : 'h-2 w-2 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-300';
+        dotsContainer.appendChild(dot);
+      }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            navigate('home');
-        });
-    </script>
+      updateTestimonialPosition();
+      lucide.createIcons();
+    }
+
+    function updateTestimonialPosition() {
+      const track = document.getElementById('testimonialTrack');
+      const dots = document.getElementById('testimonialDots').children;
+      track.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+
+      Array.from(dots).forEach((dot, idx) => {
+        dot.className = idx === testimonialIndex
+          ? 'h-2 w-6 rounded-full bg-obsidian transition-all duration-300'
+          : 'h-2 w-2 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-300';
+      });
+    }
+
+    function restartTestimonialTimer() {
+      if (testimonialTimer) clearInterval(testimonialTimer);
+      testimonialTimer = setInterval(() => {
+        const visibleCount = getVisibleTestimonialsCount();
+        const totalSlides = Math.ceil(testimonialsData.length / visibleCount);
+        testimonialIndex = (testimonialIndex + 1) % totalSlides;
+        updateTestimonialPosition();
+      }, 5000);
+    }
+
+    // ---------------------------------------------------------
+    // 5. VIRTUAL OFFICES FILTERING & GRID RENDERING
+    // ---------------------------------------------------------
+    let selectedTier = 'all';
+    let selectedQuota = 'all';
+
+    function setTierFilter(tier) {
+      selectedTier = tier;
+      document.querySelectorAll('.tier-pill').forEach((btn) => {
+        const active = btn.dataset.tier === tier;
+        btn.className = active
+          ? 'tier-pill py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all'
+          : 'tier-pill py-1.5 px-2.5 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all';
+      });
+      applyWorkspaceFilters();
+    }
+
+    function setQuotaFilter(quota) {
+      selectedQuota = quota;
+      document.querySelectorAll('.quota-pill').forEach((btn) => {
+        const active = btn.dataset.quota === quota;
+        btn.className = active
+          ? 'quota-pill py-2 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all'
+          : 'quota-pill py-2 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all';
+      });
+      applyWorkspaceFilters();
+    }
+
+    function applyWorkspaceFilters() {
+      const locationVal = document.getElementById('filterLocation').value;
+      const maxPriceVal = parseInt(document.getElementById('filterPrice').value, 10);
+
+      document.getElementById('priceDisplay').textContent = `LKR ${maxPriceVal.toLocaleString()} / mo`;
+
+      const filtered = workspacesData.filter((ws) => {
+        const matchLocation = locationVal === 'all' || ws.location === locationVal;
+        const matchTier = selectedTier === 'all' || ws.tier === selectedTier;
+        const matchQuota = selectedQuota === 'all' || ws.quotaKey === selectedQuota;
+        const matchPrice = ws.price <= maxPriceVal;
+
+        return matchLocation && matchTier && matchQuota && matchPrice;
+      });
+
+      renderWorkspaceCards(filtered);
+    }
+
+    function resetWorkspaceFilters() {
+      document.getElementById('filterLocation').value = 'all';
+      document.getElementById('filterPrice').value = 120000;
+      setTierFilter('all');
+      setQuotaFilter('all');
+      applyWorkspaceFilters();
+    }
+
+    function renderWorkspaceCards(list) {
+      const grid = document.getElementById('workspacesGrid');
+      const emptyState = document.getElementById('emptyWorkspacesState');
+      const countText = document.getElementById('workspaceCountText');
+
+      countText.textContent = `Showing ${list.length} of ${workspacesData.length} workspace plans`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = list.map((ws) => `
+        <article
+          onclick="openWorkspaceModal(${ws.id})"
+          class="group cursor-pointer apple-card squircle-xl overflow-hidden flex flex-col justify-between transition-all duration-500 ease-apple-spring hover:-translate-y-1.5 hover:border-black/20"
+        >
+          <!-- Top Architectural Interior Image -->
+          <div class="relative h-52 overflow-hidden bg-softgrey">
+            <img
+              src="${ws.images[0]}"
+              alt="${ws.title}"
+              onerror="this.src='https://placehold.co/800x600/E8E8ED/111113?text=${encodeURIComponent(ws.title)}'"
+              class="w-full h-full object-cover transition-transform duration-700 ease-apple-spring group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+
+            <!-- Tier Frosted Pill -->
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full apple-frosted-badge text-[11px] font-bold text-obsidian">
+              ${ws.tier}
+            </span>
+
+            <!-- Monthly Retainer Overlay -->
+            <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between">
+              <span class="text-lg font-bold text-white tracking-tight drop-shadow-sm">
+                LKR ${ws.price.toLocaleString()}<span class="text-xs font-normal text-white/85"> / mo</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 sm:p-6 space-y-4 flex-grow flex flex-col justify-between bg-white">
+            <div class="space-y-1.5">
+              <p class="text-xs font-semibold text-slateink flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-obsidian"></i>
+                <span>${ws.districtLabel}</span>
+              </p>
+              <h3 class="text-lg font-bold text-obsidian group-hover:opacity-75 transition-opacity line-clamp-1">
+                ${ws.title}
+              </h3>
+            </div>
+
+            <!-- Included Perks Footer -->
+            <div class="pt-3.5 border-t border-black/5 flex items-center justify-between text-xs text-slateink">
+              <div class="flex items-center gap-2.5 font-medium">
+                <span class="inline-flex items-center gap-1 text-obsidian">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-slateink"></i>
+                  ${ws.quotaLabel}
+                </span>
+                <span class="opacity-35">•</span>
+                <span>${ws.mailLabel}</span>
+              </div>
+              <span class="inline-flex items-center gap-1 font-bold text-obsidian group-hover:translate-x-0.5 transition-transform">
+                Inspect Plan <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------
+    // 6. VIRTUAL OFFICE SQUIRCLE MODAL (GALLERY + BILINGUAL)
+    // ---------------------------------------------------------
+    let activeModalWorkspace = null;
+    let activeGalleryIdx = 0;
+
+    function openWorkspaceModal(workspaceId) {
+      const ws = workspacesData.find((item) => item.id === workspaceId);
+      if (!ws) return;
+
+      activeModalWorkspace = ws;
+      activeGalleryIdx = 0;
+
+      document.getElementById('modalTierBadge').textContent = ws.tier;
+      document.getElementById('modalLocation').textContent = ws.districtLabel;
+      document.getElementById('modalTitle').textContent = ws.title;
+      document.getElementById('modalPrice').textContent = `LKR ${ws.price.toLocaleString()} / mo`;
+      document.getElementById('modalQuota').textContent = ws.quotaLabel;
+      document.getElementById('modalMail').textContent = ws.mailLabel;
+
+      document.getElementById('modalDescEn').textContent = ws.descEn;
+      document.getElementById('modalDescSi').textContent = ws.descSi;
+      setModalLanguage('en');
+
+      const amenitiesEl = document.getElementById('modalAmenities');
+      amenitiesEl.innerHTML = ws.amenities.map((item) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-canvas border border-black/5 text-xs font-medium text-obsidian">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-obsidian shrink-0"></i>
+          <span>${item}</span>
+        </span>
+      `).join('');
+
+      const waText = encodeURIComponent(`Hello Elkan, I would like to activate the "${ws.title}" (${ws.districtLabel} — LKR ${ws.price.toLocaleString()}/mo) virtual office package.`);
+      document.getElementById('modalWhatsappBtn').href = `https://wa.me/94740396992?text=${waText}`;
+
+      updateModalGallery();
+
+      const modal = document.getElementById('workspaceModal');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeWorkspaceModal() {
+      const modal = document.getElementById('workspaceModal');
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === 'workspaceModal') {
+        closeWorkspaceModal();
+      }
+    }
+
+    function updateModalGallery() {
+      if (!activeModalWorkspace) return;
+      const images = activeModalWorkspace.images;
+      const imgEl = document.getElementById('modalGalleryImg');
+      imgEl.src = images[activeGalleryIdx];
+
+      const dotsEl = document.getElementById('modalGalleryDots');
+      dotsEl.innerHTML = images.map((_, idx) => `
+        <button
+          type="button"
+          onclick="setModalGalleryImage(${idx})"
+          aria-label="View photo ${idx + 1}"
+          class="${idx === activeGalleryIdx ? 'w-5 h-1.5 bg-obsidian' : 'w-1.5 h-1.5 bg-black/25 hover:bg-black/50'} rounded-full transition-all duration-300"
+        ></button>
+      `).join('');
+    }
+
+    function setModalGalleryImage(index) {
+      activeGalleryIdx = index;
+      updateModalGallery();
+    }
+
+    function prevModalImage() {
+      if (!activeModalWorkspace) return;
+      const len = activeModalWorkspace.images.length;
+      activeGalleryIdx = (activeGalleryIdx - 1 + len) % len;
+      updateModalGallery();
+    }
+
+    function nextModalImage() {
+      if (!activeModalWorkspace) return;
+      const len = activeModalWorkspace.images.length;
+      activeGalleryIdx = (activeGalleryIdx + 1) % len;
+      updateModalGallery();
+    }
+
+    function setModalLanguage(lang) {
+      const descEn = document.getElementById('modalDescEn');
+      const descSi = document.getElementById('modalDescSi');
+      const btnEn = document.getElementById('langBtnEn');
+      const btnSi = document.getElementById('langBtnSi');
+
+      if (lang === 'si') {
+        descEn.classList.add('hidden');
+        descSi.classList.remove('hidden');
+        btnSi.className = 'px-3 py-1 rounded-full font-sinhala font-semibold bg-obsidian text-white transition-all';
+        btnEn.className = 'px-3 py-1 rounded-full font-medium text-slateink hover:text-obsidian transition-all';
+      } else {
+        descSi.classList.add('hidden');
+        descEn.classList.remove('hidden');
+        btnEn.className = 'px-3 py-1 rounded-full font-semibold bg-obsidian text-white transition-all';
+        btnSi.className = 'px-3 py-1 rounded-full font-sinhala font-medium text-slateink hover:text-obsidian transition-all';
+      }
+    }
+
+    function selectCurrentWorkspacePlan() {
+      if (!activeModalWorkspace) return;
+      const ws = activeModalWorkspace;
+      closeWorkspaceModal();
+      navigateTo('contact');
+
+      // Match radio subject if applicable
+      const matchingRadio = document.querySelector(`input[name="subject"][value="${ws.tier}"]`);
+      if (matchingRadio) {
+        matchingRadio.checked = true;
+      }
+
+      const msgField = document.getElementById('messageInput');
+      msgField.value = `Hello Elkan, I would like to reserve "${ws.title}" in ${ws.districtLabel} (LKR ${ws.price.toLocaleString()}/month) and receive the ROC registration checklist.`;
+      msgField.focus();
+    }
+
+    // ---------------------------------------------------------
+    // 7. CONTACT FORM SUBMISSION
+    // ---------------------------------------------------------
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const confirmation = document.getElementById('formConfirmation');
+      confirmation.classList.remove('opacity-0');
+
+      setTimeout(() => {
+        event.target.reset();
+        document.getElementById('phoneInput').value = '+94 ';
+      }, 400);
+
+      setTimeout(() => {
+        confirmation.classList.add('opacity-0');
+      }, 5000);
+    }
+
+    // ---------------------------------------------------------
+    // 8. KEYBOARD & WINDOW RESIZE LISTENERS
+    // ---------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeWorkspaceModal();
+      }
+    });
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        renderTestimonials();
+      }, 200);
+    });
+
+    // ---------------------------------------------------------
+    // 9. INITIALIZE ON PAGE LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderTestimonials();
+      restartTestimonialTimer();
+      renderWorkspaceCards(workspacesData);
+    });
+  </script>
 </body>
 </html>
