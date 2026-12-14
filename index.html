@@ -541,6 +541,96 @@
         </div>
       </div>
 
+      <!-- 5. FAQ Accordion Section -->
+      <div class="apple-card squircle-2xl p-6 sm:p-9 space-y-6">
+        <div class="space-y-1">
+          <p class="text-xs uppercase tracking-[0.18em] text-slateink font-semibold">Quick Answers</p>
+          <h2 class="text-xl sm:text-2xl font-bold text-obsidian tracking-tight">FAQ</h2>
+        </div>
+
+        <div class="space-y-3" id="faqAccordion">
+          <!-- Q1 -->
+          <div class="rounded-2xl bg-canvas border border-black/5 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaqItem(this)"
+              aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-obsidian hover:bg-black/[0.02] transition-colors"
+            >
+              <span>Why choose virtual real estate in Colombo instead of a traditional office lease?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slateink shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-slateink leading-relaxed border-t border-black/5 pt-3">
+              Virtual real estate gives your business a prime address at World Trade Center (Colombo 01) or Maga One (Colombo 05) with reception call handling, mail management, and on-demand meeting rooms—without long-term lease commitments, fit-out costs, or full-time front-desk overhead.
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="rounded-2xl bg-canvas border border-black/5 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaqItem(this)"
+              aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-obsidian hover:bg-black/[0.02] transition-colors"
+            >
+              <span>What is included in The Executive Centre Colombo Virtual Office plans?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slateink shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-slateink leading-relaxed border-t border-black/5 pt-3">
+              Depending on the plan, you get a prestigious Colombo CBD business address, mail management, a dedicated local phone number with virtual receptionist call handling and message taking, and complimentary monthly coworking hours in your home centre (20 hours/month on Business Address + Call Handling, or 8 hours/month on Business Address), plus an optional 30-hour/month coworking top-up.
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="rounded-2xl bg-canvas border border-black/5 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaqItem(this)"
+              aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-obsidian hover:bg-black/[0.02] transition-colors"
+            >
+              <span>How do Coworking City Pass, Global Pass, and Day Offices work?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slateink shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-slateink leading-relaxed border-t border-black/5 pt-3">
+              City Pass gives unlimited shared workspace access in your city, Global Pass gives unlimited shared workspace access at Executive Centres worldwide, and Day Offices offer business-hour access to a private office (10 days/month or monthly), with hourly and daily top-up options available.
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="rounded-2xl bg-canvas border border-black/5 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaqItem(this)"
+              aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-obsidian hover:bg-black/[0.02] transition-colors"
+            >
+              <span>Can I book meeting rooms and add-on services like printing or signage?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slateink shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-slateink leading-relaxed border-t border-black/5 pt-3">
+              Yes. Meeting rooms from 5 to 12 pax are available by the hour, session, or day at Maga One and WTC East/West Towers, and members can request add-ons such as printing, scanning, binding, company signage, equipment rentals, or secretarial support (note that non-member surcharges and prevailing government taxes may apply).
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="rounded-2xl bg-canvas border border-black/5 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaqItem(this)"
+              aria-expanded="false"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-obsidian hover:bg-black/[0.02] transition-colors"
+            >
+              <span>How do I compare plans, download the PDF guides, or get started with Elkan?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slateink shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-slateink leading-relaxed border-t border-black/5 pt-3">
+              Open Virtual Offices to filter plans by building, category, quota, and monthly budget, view or download the official rate guide PDFs, or head to Contact to call, WhatsApp, or email Elkan Sheal directly.
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- *******************************************************
@@ -1254,7 +1344,7 @@
         pdfHref: "pdfs/vo_guide_colombo_2025.pdf",
         pdfLabel: "vo_guide_colombo_2025.pdf",
         images: [
-          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
+          "./images/01.jpg",
           "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85"
         ],
@@ -1280,7 +1370,7 @@
         pdfHref: "pdfs/vo_guide_colombo_2025.pdf",
         pdfLabel: "vo_guide_colombo_2025.pdf",
         images: [
-          "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=85",
+          "./images/06.jpg",
           "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=85"
         ],
@@ -1306,7 +1396,7 @@
         pdfHref: "pdfs/vo_guide_colombo_2025.pdf",
         pdfLabel: "vo_guide_colombo_2025.pdf",
         images: [
-          "https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=1200&q=85",
+          "./images/08.jpg",
           "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
         ],
@@ -1332,7 +1422,7 @@
         pdfHref: "pdfs/vo_guide_colombo_2025.pdf",
         pdfLabel: "vo_guide_colombo_2025.pdf",
         images: [
-          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+          "./images/10.jpg",
           "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1497366412874-3415097a27e7?auto=format&fit=crop&w=1200&q=85"
         ],
@@ -1358,7 +1448,7 @@
         pdfHref: "pdfs/Coworking%20at%20The%20Executive%20Centre.pdf",
         pdfLabel: "Coworking at The Executive Centre.pdf",
         images: [
-          "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=85",
+          "./images/11.jpg",
           "https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=85"
         ],
@@ -1384,7 +1474,7 @@
         pdfHref: "pdfs/Coworking%20at%20The%20Executive%20Centre.pdf",
         pdfLabel: "Coworking at The Executive Centre.pdf",
         images: [
-          "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
+          "./images/12.jpg",
           "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=85"
         ],
@@ -1590,6 +1680,19 @@
     }
 
     // ---------------------------------------------------------
+    // 4B. FAQ ACCORDION TOGGLE
+    // ---------------------------------------------------------
+    function toggleFaqItem(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('svg');
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      if (answer) answer.classList.toggle('hidden', isExpanded);
+      if (icon) icon.classList.toggle('rotate-180', !isExpanded);
+    }
+
+    // ---------------------------------------------------------
     // 5. VIRTUAL OFFICES FILTERING & GRID RENDERING
     // ---------------------------------------------------------
     let selectedTier = 'all';
@@ -1667,7 +1770,7 @@
             <img
               src="${ws.images[0]}"
               alt="${ws.title}"
-              onerror="this.src='https://placehold.co/800x600/E8E8ED/111113?text=${encodeURIComponent(ws.title)}'"
+              onerror="this.src='${ws.images[1]}'"
               class="w-full h-full object-cover transition-transform duration-700 ease-apple-spring group-hover:scale-105"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
