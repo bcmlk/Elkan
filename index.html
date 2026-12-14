@@ -18,6 +18,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -43,6 +44,17 @@
     };
   </script>
 
+  <!-- Apply saved theme immediately to avoid flash -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('elkan-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
   <style>
     :root {
       --bg-canvas: #F5F5F7;
@@ -50,6 +62,14 @@
       --soft-grey: #E8E8ED;
       --obsidian: #111113;
       --slate-ink: #6E6E73;
+    }
+
+    html.dark {
+      --bg-canvas: #0B0B0D;
+      --surface-white: #161619;
+      --soft-grey: #222227;
+      --obsidian: #F5F5F7;
+      --slate-ink: #9A9AA1;
     }
 
     * {
@@ -69,7 +89,140 @@
       overflow-x: hidden;
     }
 
-    /* Light Apple Frosted Glass & Elevated Squircles */
+    html.dark body {
+      background-color: #0B0B0D;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(38, 38, 46, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 88% 22%, rgba(26, 26, 32, 0.7) 0%, transparent 52%),
+        linear-gradient(180deg, #0D0D10 0%, #08080A 100%);
+      color: #F5F5F7;
+    }
+
+    /* =========================================================
+       LIQUID FLOW VIEW TRANSITION (RIPPLE EXPANSION)
+       ========================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
+    /* =========================================================
+       SMALL FLOW SWITCH BUTTON STYLING
+       ========================================================= */
+    .theme-flow-switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 9999px;
+      padding: 3px;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: linear-gradient(135deg, #E9E9EF 0%, #DCDCE4 100%);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      flex-shrink: 0;
+    }
+
+    html.dark .theme-flow-switch {
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Liquid background fill inside the pill */
+    .theme-flow-switch::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #1E1E24 0%, #111113 100%);
+      clip-path: circle(0% at 14px 50%);
+      transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark .theme-flow-switch::before {
+      clip-path: circle(140% at 38px 50%);
+    }
+
+    /* Subtle star dots inside dark switch */
+    .theme-flow-stars {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.5);
+      opacity: 0;
+      display: flex;
+      gap: 3px;
+      transition: opacity 0.4s ease 0.1s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    html.dark .theme-flow-stars {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .theme-flow-stars span {
+      width: 2.5px;
+      height: 2.5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .theme-flow-stars span:nth-child(2) {
+      width: 1.8px;
+      height: 1.8px;
+      margin-top: 5px;
+      opacity: 0.6;
+    }
+
+    /* Sliding Thumb */
+    .theme-flow-thumb {
+      position: relative;
+      z-index: 2;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #111113;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transform: translateX(0) rotate(0deg);
+      transition:
+        transform 0.55s cubic-bezier(0.34, 1.45, 0.64, 1),
+        background-color 0.4s ease,
+        color 0.4s ease;
+    }
+
+    html.dark .theme-flow-thumb {
+      transform: translateX(24px) rotate(360deg);
+      background: #2A2A32;
+      color: #FACC15;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .theme-flow-switch:active .theme-flow-thumb {
+      width: 23px;
+    }
+
+    html.dark .theme-flow-switch:active .theme-flow-thumb {
+      transform: translateX(21px) rotate(360deg);
+    }
+
+    /* =========================================================
+       APPLE FROSTED GLASS & ELEVATED SQUIRCLES (LIGHT + DARK)
+       ========================================================= */
     .apple-card {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(22px) saturate(160%);
@@ -81,10 +234,25 @@
         inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
     }
 
+    html.dark .apple-card {
+      background: rgba(24, 24, 28, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 18px 40px -18px rgba(0, 0, 0, 0.65),
+        0 2px 6px -1px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
     .apple-tile-grey {
       background: #ECECF0;
       border: 1px solid rgba(0, 0, 0, 0.05);
       box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+    }
+
+    html.dark .apple-tile-grey {
+      background: #1C1C21;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
     }
 
     .apple-glass-nav {
@@ -97,6 +265,14 @@
         inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
     }
 
+    html.dark .apple-glass-nav {
+      background: rgba(22, 22, 26, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0 12px 32px -10px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+    }
+
     .apple-frosted-badge {
       background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(20px) saturate(160%);
@@ -105,19 +281,43 @@
       box-shadow: 0 10px 28px -8px rgba(17, 17, 19, 0.14);
     }
 
+    html.dark .apple-frosted-badge {
+      background: rgba(24, 24, 29, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Dark mode utility overrides for semantic light classes */
+    html.dark .text-obsidian { color: #F5F5F7 !important; }
+    html.dark .text-obsidian\/90 { color: rgba(245, 245, 247, 0.9) !important; }
+    html.dark .text-slateink { color: #9A9AA1 !important; }
+    html.dark .bg-canvas { background-color: #121215 !important; }
+    html.dark .bg-canvas\/90 { background-color: rgba(18, 18, 21, 0.9) !important; }
+    html.dark .bg-softgrey { background-color: #232329 !important; }
+    html.dark .bg-white { background-color: #18181C !important; }
+    html.dark .border-black\/5 { border-color: rgba(255, 255, 255, 0.07) !important; }
+    html.dark .border-black\/10 { border-color: rgba(255, 255, 255, 0.1) !important; }
+    html.dark .hover\:bg-black\/5:hover { background-color: rgba(255, 255, 255, 0.06) !important; }
+    html.dark .hover\:bg-black\/10:hover { background-color: rgba(255, 255, 255, 0.1) !important; }
+    html.dark .hover\:bg-black\/15:hover { background-color: rgba(255, 255, 255, 0.14) !important; }
+    html.dark .hover\:bg-black\/\[0\.02\]:hover { background-color: rgba(255, 255, 255, 0.03) !important; }
+    html.dark .hover\:border-black\/20:hover { border-color: rgba(255, 255, 255, 0.2) !important; }
+    html.dark .divide-black\/5 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.07) !important; }
+
+    /* Inverted primary CTA pills in dark mode for crisp contrast */
+    html.dark .btn-primary-pill {
+      background-color: #F5F5F7 !important;
+      color: #111113 !important;
+    }
+    html.dark .btn-primary-pill:hover {
+      background-color: #E2E2E8 !important;
+    }
+
     /* Apple Squircle Radii */
-    .squircle-2xl {
-      border-radius: 36px;
-    }
-    .squircle-xl {
-      border-radius: 28px;
-    }
-    .squircle-lg {
-      border-radius: 22px;
-    }
-    .squircle-md {
-      border-radius: 16px;
-    }
+    .squircle-2xl { border-radius: 36px; }
+    .squircle-xl { border-radius: 28px; }
+    .squircle-lg { border-radius: 22px; }
+    .squircle-md { border-radius: 16px; }
 
     /* SPA View Transition */
     .spa-view {
@@ -143,6 +343,9 @@
       outline: none;
       cursor: pointer;
     }
+    html.dark input[type="range"].apple-slider {
+      background: #2C2C34;
+    }
     input[type="range"].apple-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -154,6 +357,10 @@
       box-shadow: 0 4px 12px rgba(17, 17, 19, 0.22);
       cursor: pointer;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.dark input[type="range"].apple-slider::-webkit-slider-thumb {
+      background: #18181C;
+      border-color: #F5F5F7;
     }
     input[type="range"].apple-slider::-webkit-slider-thumb:hover {
       transform: scale(1.12);
@@ -168,7 +375,7 @@
       cursor: pointer;
     }
 
-    /* Modal Spring Physics & Frosted Light Backdrop */
+    /* Modal Spring Physics & Frosted Backdrop */
     .modal-backdrop {
       background: rgba(17, 17, 19, 0.32);
       backdrop-filter: blur(20px) saturate(140%);
@@ -176,6 +383,9 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.dark .modal-backdrop {
+      background: rgba(0, 0, 0, 0.65);
     }
     .modal-backdrop.open {
       opacity: 1;
@@ -191,7 +401,7 @@
       opacity: 1;
     }
 
-    /* Clean Apple Light Inputs */
+    /* Clean Apple Inputs */
     .apple-input {
       background: #F5F5F7;
       border: 1px solid rgba(0, 0, 0, 0.08);
@@ -202,6 +412,11 @@
       border-radius: 14px;
       transition: all 0.22s ease;
     }
+    html.dark .apple-input {
+      background: #121215;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #F5F5F7;
+    }
     .apple-input::placeholder {
       color: #8E8E93;
     }
@@ -210,6 +425,11 @@
       background: #FFFFFF;
       border-color: #111113;
       box-shadow: 0 0 0 3px rgba(17, 17, 19, 0.07);
+    }
+    html.dark .apple-input:focus {
+      background: #18181C;
+      border-color: #F5F5F7;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
     }
 
     /* Custom Scrollbar */
@@ -224,6 +444,9 @@
       background: rgba(17, 17, 19, 0.18);
       border-radius: 999px;
     }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+    }
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(17, 17, 19, 0.32);
     }
@@ -232,7 +455,7 @@
 <body class="antialiased selection:bg-obsidian selection:text-white flex flex-col justify-between">
 
   <!-- =========================================================
-       FLOATING LIGHT FROSTED NAVIGATION BAR
+       FLOATING FROSTED NAVIGATION BAR
        ========================================================= -->
   <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 pt-4 sm:pt-5 pointer-events-none">
     <nav class="max-w-6xl mx-auto apple-glass-nav rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between pointer-events-auto">
@@ -276,15 +499,40 @@
         </button>
       </div>
 
-      <!-- Right: Book Address Black Pill CTA + Mobile Hamburger -->
-      <div class="flex items-center gap-2">
+      <!-- Right: Book Address CTA + Desktop Dark Mode Flow Switch + Mobile Hamburger -->
+      <div class="flex items-center gap-2.5">
         <button
           type="button"
           onclick="navigateTo('workspaces')"
-          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-obsidian hover:bg-obsidian-soft text-white text-xs font-semibold shadow-sm transition-all active:scale-[0.98]"
+          class="btn-primary-pill hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-obsidian hover:bg-obsidian-soft text-white text-xs font-semibold shadow-sm transition-all active:scale-[0.98]"
         >
           <span>Book Address</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <!-- Desktop Top-Right Dark Mode Flow Switch -->
+        <button
+          type="button"
+          onclick="toggleThemeFlow(event)"
+          aria-label="Toggle dark mode"
+          title="Switch theme"
+          class="theme-flow-switch hidden sm:inline-flex items-center"
+        >
+          <span class="theme-flow-stars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+          <span class="theme-flow-thumb">
+            <!-- Sun Icon (Light Mode) -->
+            <svg class="w-3 h-3 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon (Dark Mode) -->
+            <svg class="w-3 h-3 hidden dark:block" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
         </button>
 
         <button
@@ -310,7 +558,7 @@
           type="button"
           data-nav-mobile="overview"
           onclick="navigateTo('overview'); toggleMobileMenu(false);"
-          class="mobile-nav-link w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold bg-obsidian text-white flex items-center justify-between"
+          class="mobile-nav-link btn-primary-pill w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold bg-obsidian text-white flex items-center justify-between"
         >
           <span>Overview</span>
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
@@ -333,6 +581,34 @@
           <span>Contact</span>
           <i data-lucide="chevron-right" class="w-4 h-4 opacity-40"></i>
         </button>
+
+        <!-- Mobile Dropdown Dark Mode Flow Switch Row -->
+        <div class="pt-2 mt-1 border-t border-black/10 px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-semibold text-obsidian">
+            <i data-lucide="contrast" class="w-4 h-4 text-slateink"></i>
+            <span id="mobileThemeLabel">Dark Mode</span>
+          </div>
+          <button
+            type="button"
+            onclick="toggleThemeFlow(event)"
+            aria-label="Toggle dark mode"
+            class="theme-flow-switch inline-flex items-center"
+          >
+            <span class="theme-flow-stars" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+            <span class="theme-flow-thumb">
+              <svg class="w-3 h-3 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <svg class="w-3 h-3 hidden dark:block" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -353,7 +629,7 @@
           <!-- Left Editorial Column -->
           <div class="lg:col-span-6 space-y-6">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-canvas border border-black/5 text-xs font-semibold text-obsidian">
-              <span class="w-2 h-2 rounded-full bg-obsidian"></span>
+              <span class="w-2 h-2 rounded-full bg-obsidian dark:bg-white"></span>
               <span>The Executive Centre • Colombo Virtual &amp; Coworking</span>
             </div>
 
@@ -370,7 +646,7 @@
               <button
                 type="button"
                 onclick="navigateTo('workspaces')"
-                class="px-7 py-3.5 rounded-full bg-obsidian hover:bg-obsidian-soft text-white font-semibold text-sm sm:text-base shadow-md shadow-black/10 transition-all duration-300 active:scale-[0.98] text-center"
+                class="btn-primary-pill px-7 py-3.5 rounded-full bg-obsidian hover:bg-obsidian-soft text-white font-semibold text-sm sm:text-base shadow-md shadow-black/10 transition-all duration-300 active:scale-[0.98] text-center"
               >
                 Explore Plans
               </button>
@@ -393,9 +669,9 @@
                 onerror="this.src='https://placehold.co/1200x960/E8E8ED/111113?text=Colombo+Executive+Suite'"
                 class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
               />
-              <!-- Floating Light Frosted Status Pill -->
+              <!-- Floating Frosted Status Pill -->
               <div class="absolute bottom-4 left-4 right-4 sm:right-auto apple-frosted-badge rounded-2xl px-4 py-3 flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-obsidian text-white flex items-center justify-center shrink-0">
+                <div class="btn-primary-pill w-9 h-9 rounded-xl bg-obsidian text-white flex items-center justify-center shrink-0">
                   <i data-lucide="shield-check" class="w-4 h-4"></i>
                 </div>
                 <div>
@@ -453,7 +729,7 @@
               <span class="text-xs font-semibold uppercase tracking-wider text-slateink">Operational Agility</span>
               <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-obsidian">Zero Overhead</h2>
             </div>
-            <div class="w-11 h-11 rounded-2xl bg-obsidian text-white flex items-center justify-center shrink-0">
+            <div class="btn-primary-pill w-11 h-11 rounded-2xl bg-obsidian text-white flex items-center justify-center shrink-0">
               <i data-lucide="building-2" class="w-5 h-5"></i>
             </div>
           </div>
@@ -484,7 +760,7 @@
           <!-- Step 1 -->
           <div class="rounded-3xl bg-canvas p-6 border border-black/5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="w-8 h-8 rounded-full bg-obsidian text-white text-xs font-bold flex items-center justify-center">01</span>
+              <span class="btn-primary-pill w-8 h-8 rounded-full bg-obsidian text-white text-xs font-bold flex items-center justify-center">01</span>
               <i data-lucide="map-pin" class="w-4 h-4 text-slateink"></i>
             </div>
             <h3 class="text-base font-bold text-obsidian">Select Colombo Tower</h3>
@@ -496,7 +772,7 @@
           <!-- Step 2 -->
           <div class="rounded-3xl bg-canvas p-6 border border-black/5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="w-8 h-8 rounded-full bg-obsidian text-white text-xs font-bold flex items-center justify-center">02</span>
+              <span class="btn-primary-pill w-8 h-8 rounded-full bg-obsidian text-white text-xs font-bold flex items-center justify-center">02</span>
               <i data-lucide="mail-check" class="w-4 h-4 text-slateink"></i>
             </div>
             <h3 class="text-base font-bold text-obsidian">Activate Address &amp; Calls</h3>
@@ -508,7 +784,7 @@
           <!-- Step 3 -->
           <div class="rounded-3xl bg-canvas p-6 border border-black/5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="w-8 h-8 rounded-full bg-obsidian text-white text-xs font-bold flex items-center justify-center">03</span>
+              <span class="btn-primary-pill w-8 h-8 rounded-full bg-obsidian text-white text-xs font-bold flex items-center justify-center">03</span>
               <i data-lucide="calendar-check" class="w-4 h-4 text-slateink"></i>
             </div>
             <h3 class="text-base font-bold text-obsidian">Book Meeting Rooms &amp; Extras</h3>
@@ -593,13 +869,13 @@
               <i data-lucide="chevron-down" class="w-4 h-4 text-slateink shrink-0 transition-transform duration-200"></i>
             </button>
             <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-slateink leading-relaxed border-t border-black/5 pt-3">
-            <p>The Executive Centre pairs prime commercial locations with enterprise-grade hospitality and flexible workspace infrastructure:</p>
-  <ul class="list-disc pl-5 space-y-1.5 mt-2">
-    <li><strong class="text-obsidian">Prime Commercial Towers:</strong> Established presence at recognized Colombo addresses across World Trade Center (Colombo 01) and Maga One (Colombo 05).</li>
-    <li><strong class="text-obsidian">Dedicated Business Support:</strong> Professional mail management, dedicated local phone numbers, virtual receptionist call handling, and message taking.</li>
-    <li><strong class="text-obsidian">Flexible Workspace &amp; Meeting Access:</strong> Complimentary monthly coworking hours on eligible plans, optional coworking top-ups or passes, and bookable meeting rooms when you host clients or teams.</li>
-    <li><strong class="text-obsidian">Scalable Operations:</strong> Move smoothly from a business address to coworking, day offices, or meeting rooms as your team's needs evolve.</li>
-  </ul>
+              <p>The Executive Centre pairs prime commercial locations with enterprise-grade hospitality and flexible workspace infrastructure:</p>
+              <ul class="list-disc pl-5 space-y-1.5 mt-2">
+                <li><strong class="text-obsidian">Prime Commercial Towers:</strong> Established presence at recognized Colombo addresses across World Trade Center (Colombo 01) and Maga One (Colombo 05).</li>
+                <li><strong class="text-obsidian">Dedicated Business Support:</strong> Professional mail management, dedicated local phone numbers, virtual receptionist call handling, and message taking.</li>
+                <li><strong class="text-obsidian">Flexible Workspace &amp; Meeting Access:</strong> Complimentary monthly coworking hours on eligible plans, optional coworking top-ups or passes, and bookable meeting rooms when you host clients or teams.</li>
+                <li><strong class="text-obsidian">Scalable Operations:</strong> Move smoothly from a business address to coworking, day offices, or meeting rooms as your team's needs evolve.</li>
+              </ul>
             </div>
           </div>
 
@@ -615,12 +891,12 @@
               <i data-lucide="chevron-down" class="w-4 h-4 text-slateink shrink-0 transition-transform duration-200"></i>
             </button>
             <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-slateink leading-relaxed border-t border-black/5 pt-3">
-             <p>Working directly with Elkan gives you clear, responsive guidance tailored to how your business actually operates:</p>
-  <ul class="list-disc pl-5 space-y-1.5 mt-2">
-    <li><strong class="text-obsidian">Straightforward Plan Comparison:</strong> Clear breakdowns of virtual office tiers, call-handling options, coworking passes, and meeting room rates without jargon or guesswork.</li>
-    <li><strong class="text-obsidian">Tailored Matching:</strong> Practical recommendations based on your preferred location, budget, and how often you or your team need physical space or reception support.</li>
-    <li><strong class="text-obsidian">Direct, Personal Follow-Through:</strong> Fast answers by phone, WhatsApp, or email—helping you move smoothly from initial inquiry to an active workspace setup.</li>
-  </ul>
+              <p>Working directly with Elkan gives you clear, responsive guidance tailored to how your business actually operates:</p>
+              <ul class="list-disc pl-5 space-y-1.5 mt-2">
+                <li><strong class="text-obsidian">Straightforward Plan Comparison:</strong> Clear breakdowns of virtual office tiers, call-handling options, coworking passes, and meeting room rates without jargon or guesswork.</li>
+                <li><strong class="text-obsidian">Tailored Matching:</strong> Practical recommendations based on your preferred location, budget, and how often you or your team need physical space or reception support.</li>
+                <li><strong class="text-obsidian">Direct, Personal Follow-Through:</strong> Fast answers by phone, WhatsApp, or email—helping you move smoothly from initial inquiry to an active workspace setup.</li>
+              </ul>
             </div>
           </div>
 
@@ -659,7 +935,7 @@
         </p>
       </div>
 
-      <!-- Frosted White Filter Bar -->
+      <!-- Frosted Filter Bar -->
       <div class="apple-card squircle-2xl p-5 sm:p-7 space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-end">
 
@@ -691,7 +967,7 @@
                 type="button"
                 data-tier="all"
                 onclick="setTierFilter('all')"
-                class="tier-pill py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all"
+                class="tier-pill btn-primary-pill py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all"
               >
                 All Plans
               </button>
@@ -730,7 +1006,7 @@
                 type="button"
                 data-quota="all"
                 onclick="setQuotaFilter('all')"
-                class="quota-pill py-2 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all"
+                class="quota-pill btn-primary-pill py-2 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all"
               >
                 Any
               </button>
@@ -812,13 +1088,13 @@
         <button
           type="button"
           onclick="resetWorkspaceFilters()"
-          class="px-6 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-obsidian-soft transition-colors"
+          class="btn-primary-pill px-6 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-obsidian-soft transition-colors"
         >
           Show All Plans
         </button>
       </div>
 
-      <!-- Meeting Rooms, Top-Ups & Add-On Services Guide (From Member Price Guide & VO Guide PDFs) -->
+      <!-- Meeting Rooms, Top-Ups & Add-On Services Guide -->
       <div class="apple-card squircle-2xl p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div class="space-y-1">
@@ -914,7 +1190,7 @@
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   <span>View PDF</span>
                 </a>
-                <a href="pdfs/vo_guide_colombo_2025.pdf" download="vo_guide_colombo_2025.pdf" class="px-3.5 py-1.5 rounded-full bg-obsidian text-white hover:bg-obsidian-soft transition-colors inline-flex items-center gap-1">
+                <a href="pdfs/vo_guide_colombo_2025.pdf" download="vo_guide_colombo_2025.pdf" class="btn-primary-pill px-3.5 py-1.5 rounded-full bg-obsidian text-white hover:bg-obsidian-soft transition-colors inline-flex items-center gap-1">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                   <span>Download</span>
                 </a>
@@ -931,7 +1207,7 @@
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   <span>View PDF</span>
                 </a>
-                <a href="./pdfs/Coworking at The Executive Centre.pdf" download="Coworking at The Executive Centre.pdf" class="px-3.5 py-1.5 rounded-full bg-obsidian text-white hover:bg-obsidian-soft transition-colors inline-flex items-center gap-1">
+                <a href="./pdfs/Coworking at The Executive Centre.pdf" download="Coworking at The Executive Centre.pdf" class="btn-primary-pill px-3.5 py-1.5 rounded-full bg-obsidian text-white hover:bg-obsidian-soft transition-colors inline-flex items-center gap-1">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                   <span>Download</span>
                 </a>
@@ -948,7 +1224,7 @@
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   <span>View PDF</span>
                 </a>
-                <a href="./pdfs/member_guide_colombo.pdf" download="member_guide_colombo.pdf" class="px-3.5 py-1.5 rounded-full bg-obsidian text-white hover:bg-obsidian-soft transition-colors inline-flex items-center gap-1">
+                <a href="./pdfs/member_guide_colombo.pdf" download="member_guide_colombo.pdf" class="btn-primary-pill px-3.5 py-1.5 rounded-full bg-obsidian text-white hover:bg-obsidian-soft transition-colors inline-flex items-center gap-1">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                   <span>Download</span>
                 </a>
@@ -973,7 +1249,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
           <!-- Left Panel: Sleek Obsidian-Black Squircle Card -->
-          <div class="lg:col-span-5 squircle-xl bg-obsidian text-white p-7 sm:p-9 flex flex-col justify-between min-h-[390px] sm:min-h-[480px]">
+          <div class="lg:col-span-5 squircle-xl bg-[#111113] dark:bg-[#1E1E24] border border-white/5 text-white p-7 sm:p-9 flex flex-col justify-between min-h-[390px] sm:min-h-[480px]">
             <div class="space-y-3">
               <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-white/90">
                 Colombo Desk
@@ -990,7 +1266,7 @@
                 href="tel:+94744151657"
                 class="flex items-center gap-3.5 text-sm sm:text-base text-white/90 hover:text-white transition-colors group"
               >
-                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-obsidian transition-colors">
+                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-[#111113] transition-colors">
                   <i data-lucide="phone" class="w-4 h-4"></i>
                 </span>
                 <span>+94 74 415 1657</span>
@@ -1000,7 +1276,7 @@
                 href="mailto:bondcraftmedia@gmail.com"
                 class="flex items-center gap-3.5 text-sm sm:text-base text-white/90 hover:text-white transition-colors group"
               >
-                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-obsidian transition-colors">
+                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-[#111113] transition-colors">
                   <i data-lucide="mail" class="w-4 h-4"></i>
                 </span>
                 <span>bondcraftmedia@gmail.com</span>
@@ -1012,8 +1288,8 @@
                 rel="noopener noreferrer"
                 class="flex items-center gap-3.5 text-sm sm:text-base text-white/90 hover:text-white transition-colors group"
               >
-                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-obsidian transition-colors">
-                  <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-[#111113] transition-colors">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
                   </svg>
                 </span>
@@ -1028,7 +1304,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-obsidian text-white flex items-center justify-center transition-all duration-300"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-[#111113] text-white flex items-center justify-center transition-all duration-300"
               >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z" />
@@ -1039,7 +1315,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-obsidian text-white flex items-center justify-center transition-all duration-300"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-[#111113] text-white flex items-center justify-center transition-all duration-300"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -1052,7 +1328,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-obsidian text-white flex items-center justify-center transition-all duration-300"
+                class="w-10 h-10 rounded-full bg-white/10 hover:bg-white hover:text-[#111113] text-white flex items-center justify-center transition-all duration-300"
               >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z" />
@@ -1061,7 +1337,7 @@
             </div>
           </div>
 
-          <!-- Right Panel: Pure White Squircle Form -->
+          <!-- Right Panel: Squircle Form -->
           <div class="lg:col-span-7 bg-white squircle-xl p-6 sm:p-10 flex flex-col justify-center">
             <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
               <!-- Row 1: First & Last Name -->
@@ -1093,19 +1369,19 @@
                 <span class="block text-xs font-semibold text-obsidian">Select Workspace Plan or Inquiry</span>
                 <div class="grid grid-cols-2 gap-2 text-xs">
                   <label class="flex items-center gap-2 p-2.5 rounded-xl bg-canvas border border-black/5 cursor-pointer text-obsidian font-medium hover:border-black/20">
-                    <input type="radio" name="subject" value="Registered Address" checked class="accent-[#111113] w-3.5 h-3.5" />
+                    <input type="radio" name="subject" value="Registered Address" checked class="accent-[#111113] dark:accent-[#F5F5F7] w-3.5 h-3.5" />
                     <span>Business Address</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl bg-canvas border border-black/5 cursor-pointer text-obsidian font-medium hover:border-black/20">
-                    <input type="radio" name="subject" value="Virtual + Reception" class="accent-[#111113] w-3.5 h-3.5" />
+                    <input type="radio" name="subject" value="Virtual + Reception" class="accent-[#111113] dark:accent-[#F5F5F7] w-3.5 h-3.5" />
                     <span>Virtual + Call Handling</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl bg-canvas border border-black/5 cursor-pointer text-obsidian font-medium hover:border-black/20">
-                    <input type="radio" name="subject" value="Boardroom Booking" class="accent-[#111113] w-3.5 h-3.5" />
+                    <input type="radio" name="subject" value="Boardroom Booking" class="accent-[#111113] dark:accent-[#F5F5F7] w-3.5 h-3.5" />
                     <span>Coworking &amp; Meeting Room</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl bg-canvas border border-black/5 cursor-pointer text-obsidian font-medium hover:border-black/20">
-                    <input type="radio" name="subject" value="Custom Corporate Plan" class="accent-[#111113] w-3.5 h-3.5" />
+                    <input type="radio" name="subject" value="Custom Corporate Plan" class="accent-[#111113] dark:accent-[#F5F5F7] w-3.5 h-3.5" />
                     <span>Custom Corporate Plan</span>
                   </label>
                 </div>
@@ -1132,7 +1408,7 @@
 
                 <button
                   type="submit"
-                  class="sm:ml-auto px-8 py-3.5 rounded-full bg-obsidian hover:bg-obsidian-soft text-white font-semibold text-sm shadow-md shadow-black/10 transition-all duration-300 active:scale-[0.98]"
+                  class="btn-primary-pill sm:ml-auto px-8 py-3.5 rounded-full bg-obsidian hover:bg-obsidian-soft text-white font-semibold text-sm shadow-md shadow-black/10 transition-all duration-300 active:scale-[0.98]"
                 >
                   Send Inquiry
                 </button>
@@ -1161,7 +1437,7 @@
   </footer>
 
   <!-- =========================================================
-       VIRTUAL OFFICE DETAIL SQUIRCLE MODAL (FROSTED LIGHT)
+       VIRTUAL OFFICE DETAIL SQUIRCLE MODAL
        ========================================================= -->
   <div
     id="workspaceModal"
@@ -1202,7 +1478,7 @@
             <span id="modalTierBadge" class="px-3.5 py-1.5 rounded-full apple-frosted-badge text-xs font-bold text-obsidian">
               Virtual + Reception
             </span>
-            <span class="px-3 py-1.5 rounded-full bg-obsidian text-white text-xs font-semibold">
+            <span class="btn-primary-pill px-3 py-1.5 rounded-full bg-obsidian text-white text-xs font-semibold">
               Executive Centre
             </span>
           </div>
@@ -1267,7 +1543,7 @@
                     type="button"
                     id="langBtnEn"
                     onclick="setModalLanguage('en')"
-                    class="px-3 py-1 rounded-full font-semibold bg-obsidian text-white transition-all"
+                    class="btn-primary-pill px-3 py-1 rounded-full font-semibold bg-obsidian text-white transition-all"
                   >
                     EN
                   </button>
@@ -1302,7 +1578,7 @@
           <div class="pt-4 border-t border-black/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <a
               href="tel:+94744151657"
-              class="py-3 px-4 rounded-full bg-obsidian hover:bg-obsidian-soft text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+              class="btn-primary-pill py-3 px-4 rounded-full bg-obsidian hover:bg-obsidian-soft text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
             >
               <i data-lucide="phone" class="w-4 h-4"></i>
               <span>Call Now</span>
@@ -1339,7 +1615,76 @@
        ========================================================= -->
   <script>
     // ---------------------------------------------------------
-    // 1. DATA: 6 REAL EXECUTIVE CENTRE COLOMBO PLANS (FROM PDFs)
+    // 0. DARK MODE LIQUID FLOW TRANSITION
+    // ---------------------------------------------------------
+    function toggleThemeFlow(event) {
+      const root = document.documentElement;
+      const isCurrentlyDark = root.classList.contains('dark');
+      const nextIsDark = !isCurrentlyDark;
+
+      const applyTheme = () => {
+        root.classList.toggle('dark', nextIsDark);
+        localStorage.setItem('elkan-theme', nextIsDark ? 'dark' : 'light');
+        updateThemeUI();
+      };
+
+      // Fallback if browser doesn't support View Transitions or user prefers reduced motion
+      if (
+        !document.startViewTransition ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        applyTheme();
+        return;
+      }
+
+      // Compute ripple origin from clicked switch button
+      let x = window.innerWidth - 40;
+      let y = 36;
+      if (event && event.currentTarget) {
+        const rect = event.currentTarget.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = document.startViewTransition(() => {
+        applyTheme();
+      });
+
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 620,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      });
+    }
+
+    function updateThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const mobileLabel = document.getElementById('mobileThemeLabel');
+      if (mobileLabel) {
+        mobileLabel.textContent = isDark ? 'Dark Mode: On' : 'Dark Mode: Off';
+      }
+      if (typeof renderTestimonials === 'function') {
+        updateTestimonialPosition();
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 1. DATA: 6 REAL EXECUTIVE CENTRE COLOMBO PLANS
     // ---------------------------------------------------------
     const workspacesData = [
       {
@@ -1570,11 +1915,11 @@
         const isMatch = btn.dataset.navMobile === viewName;
         const icon = btn.querySelector('svg');
         if (isMatch) {
-          btn.classList.add('bg-obsidian', 'text-white', 'font-semibold');
+          btn.classList.add('btn-primary-pill', 'bg-obsidian', 'text-white', 'font-semibold');
           btn.classList.remove('text-slateink', 'font-medium');
           if (icon) icon.classList.remove('opacity-40');
         } else {
-          btn.classList.remove('bg-obsidian', 'text-white', 'font-semibold');
+          btn.classList.remove('btn-primary-pill', 'bg-obsidian', 'text-white', 'font-semibold');
           btn.classList.add('text-slateink', 'font-medium');
           if (icon) icon.classList.add('opacity-40');
         }
@@ -1658,9 +2003,6 @@
           updateTestimonialPosition();
           restartTestimonialTimer();
         };
-        dot.className = i === testimonialIndex
-          ? 'h-2 w-6 rounded-full bg-obsidian transition-all duration-300'
-          : 'h-2 w-2 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-300';
         dotsContainer.appendChild(dot);
       }
 
@@ -1670,13 +2012,23 @@
 
     function updateTestimonialPosition() {
       const track = document.getElementById('testimonialTrack');
-      const dots = document.getElementById('testimonialDots').children;
+      const dotsContainer = document.getElementById('testimonialDots');
+      if (!track || !dotsContainer) return;
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const dots = dotsContainer.children;
       track.style.transform = `translateX(-${testimonialIndex * 100}%)`;
 
       Array.from(dots).forEach((dot, idx) => {
-        dot.className = idx === testimonialIndex
-          ? 'h-2 w-6 rounded-full bg-obsidian transition-all duration-300'
-          : 'h-2 w-2 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-300';
+        if (idx === testimonialIndex) {
+          dot.className = isDark
+            ? 'h-2 w-6 rounded-full bg-white transition-all duration-300'
+            : 'h-2 w-6 rounded-full bg-obsidian transition-all duration-300';
+        } else {
+          dot.className = isDark
+            ? 'h-2 w-2 rounded-full bg-white/25 hover:bg-white/45 transition-all duration-300'
+            : 'h-2 w-2 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-300';
+        }
       });
     }
 
@@ -1714,7 +2066,7 @@
       document.querySelectorAll('.tier-pill').forEach((btn) => {
         const active = btn.dataset.tier === tier;
         btn.className = active
-          ? 'tier-pill py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all'
+          ? 'tier-pill btn-primary-pill py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all'
           : 'tier-pill py-1.5 px-2.5 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all';
       });
       applyWorkspaceFilters();
@@ -1725,7 +2077,7 @@
       document.querySelectorAll('.quota-pill').forEach((btn) => {
         const active = btn.dataset.quota === quota;
         btn.className = active
-          ? 'quota-pill py-2 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all'
+          ? 'quota-pill btn-primary-pill py-2 rounded-xl text-xs font-semibold bg-obsidian text-white transition-all'
           : 'quota-pill py-2 rounded-xl text-xs font-medium text-slateink hover:text-obsidian transition-all';
       });
       applyWorkspaceFilters();
@@ -1870,7 +2222,7 @@
           <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
           <span>View ${ws.pdfLabel}</span>
         </a>
-        <a href="${ws.pdfHref}" download="${ws.pdfLabel}" class="px-3.5 py-1.5 rounded-full bg-obsidian hover:bg-obsidian-soft text-white transition-colors inline-flex items-center gap-1.5">
+        <a href="${ws.pdfHref}" download="${ws.pdfLabel}" class="btn-primary-pill px-3.5 py-1.5 rounded-full bg-obsidian hover:bg-obsidian-soft text-white transition-colors inline-flex items-center gap-1.5">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Download PDF</span>
         </a>
@@ -1905,13 +2257,18 @@
       const imgEl = document.getElementById('modalGalleryImg');
       imgEl.src = images[activeGalleryIdx];
 
+      const isDark = document.documentElement.classList.contains('dark');
       const dotsEl = document.getElementById('modalGalleryDots');
       dotsEl.innerHTML = images.map((_, idx) => `
         <button
           type="button"
           onclick="setModalGalleryImage(${idx})"
           aria-label="View photo ${idx + 1}"
-          class="${idx === activeGalleryIdx ? 'w-5 h-1.5 bg-obsidian' : 'w-1.5 h-1.5 bg-black/25 hover:bg-black/50'} rounded-full transition-all duration-300"
+          class="${
+            idx === activeGalleryIdx
+              ? (isDark ? 'w-5 h-1.5 bg-white' : 'w-5 h-1.5 bg-obsidian')
+              : (isDark ? 'w-1.5 h-1.5 bg-white/30 hover:bg-white/60' : 'w-1.5 h-1.5 bg-black/25 hover:bg-black/50')
+          } rounded-full transition-all duration-300"
         ></button>
       `).join('');
     }
@@ -1944,12 +2301,12 @@
       if (lang === 'si') {
         descEn.classList.add('hidden');
         descSi.classList.remove('hidden');
-        btnSi.className = 'px-3 py-1 rounded-full font-sinhala font-semibold bg-obsidian text-white transition-all';
+        btnSi.className = 'btn-primary-pill px-3 py-1 rounded-full font-sinhala font-semibold bg-obsidian text-white transition-all';
         btnEn.className = 'px-3 py-1 rounded-full font-medium text-slateink hover:text-obsidian transition-all';
       } else {
         descSi.classList.add('hidden');
         descEn.classList.remove('hidden');
-        btnEn.className = 'px-3 py-1 rounded-full font-semibold bg-obsidian text-white transition-all';
+        btnEn.className = 'btn-primary-pill px-3 py-1 rounded-full font-semibold bg-obsidian text-white transition-all';
         btnSi.className = 'px-3 py-1 rounded-full font-sinhala font-medium text-slateink hover:text-obsidian transition-all';
       }
     }
@@ -1960,7 +2317,6 @@
       closeWorkspaceModal();
       navigateTo('contact');
 
-      // Match radio subject if applicable
       const matchingRadio = document.querySelector(`input[name="subject"][value="${ws.tier}"]`);
       if (matchingRadio) {
         matchingRadio.checked = true;
@@ -1972,7 +2328,7 @@
     }
 
     // ---------------------------------------------------------
-    // 7. CONTACT FORM SUBMISSION (MAILTO TO bondcraftmedia@gmail.com)
+    // 7. CONTACT FORM SUBMISSION
     // ---------------------------------------------------------
     function handleContactSubmit(event) {
       event.preventDefault();
@@ -2035,6 +2391,7 @@
     // ---------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
+      updateThemeUI();
       renderTestimonials();
       restartTestimonialTimer();
       renderWorkspaceCards(workspacesData);
